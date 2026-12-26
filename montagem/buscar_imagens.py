@@ -19,6 +19,7 @@ import csv
 import json
 import sys
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -31,12 +32,15 @@ from transcrever import chamar, ler_chave
 GOOGLE = "simple.actor~google-images"
 INSTAGRAM = "apify~instagram-hashtag-scraper"
 TIKTOK = "deepmine~tiktok-search-api"
+REUSAR = {}                  # ator -> execução já paga, para ler de novo sem gastar
 LARGURA_MIN = 700            # abaixo disso a imagem fica borrada na tela
 MAX_BYTES = 25_000_000
 
 
 def rodar(ator, entrada, teto, chave):
     """Executa um ator e devolve (itens, custo em dólares)."""
+    if ator in REUSAR:
+        return chamar(f"/actor-runs/{REUSAR[ator]}/dataset/items?clean=true", chave), 0.0
     run = chamar(f"/acts/{ator}/runs?maxTotalChargeUsd={teto:.2f}", chave, entrada)["data"]
     while run["status"] in ("READY", "RUNNING"):
         time.sleep(6)
@@ -74,8 +78,9 @@ def do_instagram(buscas, chave, teto):
     saida = []
     for i in itens:
         # o termo pode vir em campos diferentes; sem ele não dá para saber de qual imagem é
-        termo = str(i.get("searchTerm") or i.get("inputUrl") or "").lower()
-        b = porque.get(termo) or next((v for k, v in porque.items() if k in termo or k.replace(" ", "") in termo), None)
+        # (em dez/2026 vinha só em inputUrl: .../keyword/?q=churrasco%20na%20laje)
+        termo = urllib.parse.unquote_plus(str(i.get("searchTerm") or i.get("inputUrl") or "")).lower()
+        b = porque.get(termo) or porque.get(termo.rpartition("q=")[2].strip())
         if b and i.get("displayUrl"):
             saida.append({"nome": b["nome"], "lugar": "Instagram", "licenca": "sem licença livre",
                           "imagem": i["displayUrl"], "pagina": i.get("url"), "autor": i.get("ownerUsername")})
@@ -140,6 +145,7 @@ def main():
     ap.add_argument("destino", type=Path)
     ap.add_argument("--teto", type=float, default=1.0, help="gasto máximo em dólares, somando os três lugares")
     ap.add_argument("--onde", default="google,instagram,tiktok")
+    ap.add_argument("--reusar", metavar="EXECUCAO", help="lê uma execução já paga do Instagram ou do TikTok, sem gastar; use com --onde")
     o = ap.parse_args()
     buscas = json.loads(o.buscas.read_text(encoding="utf-8"))
     nomes = [b["nome"] for b in buscas]
@@ -151,12 +157,18 @@ def main():
     onde = [x.strip() for x in o.onde.split(",") if x.strip()]
     if not onde or set(onde) - set(fontes):
         sys.exit("ERRO: --onde aceita google, instagram e tiktok")
+    if o.reusar:
+        if onde not in (["instagram"], ["tiktok"]):
+            sys.exit("ERRO: --reusar pede --onde instagram ou --onde tiktok")
+        REUSAR[INSTAGRAM if onde == ["instagram"] else TIKTOK] = o.reusar
     chave = ler_chave()
     o.destino.mkdir(parents=True, exist_ok=True)
 
     achadas, custos = [], {}
     for lugar in onde:
         novas, custos[lugar] = fontes[lugar](buscas, chave, o.teto / len(onde))
+        if not novas:
+            print(f"AVISO: {lugar} não trouxe nenhuma opção", file=sys.stderr)
         achadas += novas
     vistas, unicas = set(), []
     for op in achadas:
