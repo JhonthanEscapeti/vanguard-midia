@@ -30,13 +30,25 @@ IMAGEM_LARGURA_MIN = 1080
 
 
 def medir_audio(arquivo):
-    log = subprocess.run(
+    saida = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", "-i", arquivo, "-af",
-         "ebur128=peak=true:framelog=quiet", "-f", "null", "-"],
-        capture_output=True, text=True).stderr
+         "aformat=channel_layouts=stereo,ebur128=peak=true,aformat=channel_layouts=stereo", "-f", "null", "-"],
+        capture_output=True, text=True)
+    if saida.returncode:
+        raise RuntimeError(f"não consegui medir o áudio: {saida.stderr[-300:]}")
+    log = saida.stderr
     i = re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", log)
     p = re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", log)
     return (float(i[-1]) if i else float("-inf")), (float(p[-1]) if p else 0.0)
+
+
+def duracao_do_audio(arquivo):
+    s = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration",
+                        "-of", "csv=p=0", arquivo], capture_output=True, text=True).stdout.strip()
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
 
 
 def revisar(plano, v):
@@ -50,6 +62,9 @@ def revisar(plano, v):
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     tam = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
     dur = n / fps
+    d_audio = duracao_do_audio(str(arq))
+    if abs(d_audio - dur) > 0.15:
+        r["reprovado"].append(f"áudio e vídeo com durações diferentes ({d_audio:.1f}s e {dur:.1f}s)")
     r["duracao"] = round(dur, 1)
     if tam != (m.W, m.H) or abs(fps - m.FPS) > 0.1:
         r["reprovado"].append(f"formato errado: {tam[0]}x{tam[1]} a {fps:.0f} quadros")

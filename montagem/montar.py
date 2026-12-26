@@ -123,12 +123,12 @@ def montar_audio(video, trechos, vel, destino):
     for i, (a, b) in enumerate(trechos):
         d = b - a
         entradas += ["-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", video]
-        filtros.append(f"[{i}:a]aresample=48000,afade=t=in:d=0.02,"
+        filtros.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.02,"
                        f"afade=t=out:st={max(d - 0.03, 0):.3f}:d=0.03[a{i}]")
     base = (";".join(filtros) + ";" + "".join(f"[a{i}]" for i in range(len(trechos)))
             + f"concat=n={len(trechos)}:v=0:a=1,atempo={vel},"
               "acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2")
-    alvo = f"loudnorm=I={LUFS}:TP=-1:LRA=7"
+    alvo = f"loudnorm=I={LUFS}:TP=-1.5:LRA=7"
     log = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", *entradas, "-filter_complex",
          f"{base},{alvo}:print_format=json[o]", "-map", "[o]", "-f", "null", "-"],
@@ -138,7 +138,7 @@ def montar_audio(video, trechos, vel, destino):
               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", *entradas, "-filter_complex",
-         f"{base},{medido},aresample=48000[o]", "-map", "[o]", "-c:a", "aac", "-b:a", "192k", destino],
+         f"{base},{medido},aresample=48000,aformat=channel_layouts=stereo[o]", "-map", "[o]", "-c:a", "aac", "-b:a", "192k", destino],
         check=True)
 
 
@@ -459,7 +459,7 @@ def montar_versao(plano, v, previa=False):
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
              "-r", str(FPS), "-i", "-", "-i", audio, "-map", "0:v", "-map", "1:a",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-             "-c:a", "copy", "-shortest", "-movflags", "+faststart", parcial],
+             "-c:a", "copy", "-movflags", "+faststart", parcial],
             stdin=subprocess.PIPE)
         try:
             for x in quadros(plano["video"], trechos, vel, planos, info[2]):
