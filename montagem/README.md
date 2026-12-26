@@ -5,6 +5,7 @@ Rode sempre com o Python da instalação: `~/OpenBot/Shared/vanguard-midia/.venv
 | Programa | Para quê |
 |---|---|
 | `transcrever.py LINK PASTA_DO_VIDEO` | Transcrição pela Apify (US$ 0,36 por hora). Com `--exata` (US$ 0,90 por hora), mede o tempo de cada palavra e diz quem falou. Compara os tempos com o som do vídeo e desconta o atraso fixo, se houver. `--alinhar PASTA` faz só essa correção, sem gastar |
+| `buscar_imagens.py BUSCAS.json PASTA_DE_OPCOES [--teto 1.00]` | Traz opções do Google, Instagram e TikTok, pela Apify, numeradas para o Jhonathan escolher |
 | `montar.py PLANO [--previa] [--versoes 1,3] [--paralelo 2]` | Monta as versões em `versoes/` |
 | `revisar.py PLANO` | Mede volume, brilho, duração e formato, e gera a folha de quadros |
 | `arquivar.py PASTA_DO_VIDEO PASTA_DO_DRIVE [--apagar]` | Copia para o Drive, confere e só então libera o Mac |

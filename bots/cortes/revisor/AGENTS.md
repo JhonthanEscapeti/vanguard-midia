@@ -20,6 +20,7 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
    - A headline é verdadeira, específica e promete o final do corte (seção 6)?
 5. Leia em `transcricao.txt` os trechos do plano, na ordem em que tocam:
    - Alguma emenda corta palavra no meio ou muda o sentido do que foi dito?
+   - Leia a última frase de cada versão até o fim, uma por uma, e compare com as palavras seguintes da transcrição. Se parar no meio da frase, devolva.
    - Dá para entender sozinho? Termina forte?
 6. Confira as 5 versões juntas: aberturas diferentes, primeiras imagens diferentes, sequências diferentes.
 

@@ -221,11 +221,15 @@ def limpar_palavra(p):
     return p.upper()
 
 
-def legendas(palavras, trechos, vel):
-    """[(ini, fim, texto)] no tempo do corte pronto."""
+def legendas(palavras, trechos, vel, pedidos=None):
+    """[(ini, fim, texto)] no tempo do corte pronto.
+
+    As palavras saem dos trechos pedidos no plano. O ajuste ao silêncio só move o
+    som, e por isso não traz para a legenda uma palavra vizinha que ficou de fora.
+    """
     saida, base = [], 0.0
-    for a, b in trechos:
-        ws = [(i, f, limpar_palavra(p)) for i, f, p in palavras if a <= (i + f) / 2 < b]
+    for (a, b), (pa, pb) in zip(trechos, pedidos or trechos):
+        ws = [(i, f, limpar_palavra(p)) for i, f, p in palavras if pa <= (i + f) / 2 < pb and i < b and f > a]
         ws = [w for w in ws if w[2]]
         juntas = []
         for w in ws:                                # "R$" gruda no número
@@ -451,7 +455,7 @@ def montar_versao(plano, v, previa=False):
     trechos = [(encaixar_no_silencio(plano["video"], a, medidas), encaixar_no_silencio(plano["video"], b, medidas))
                for a, b in pedidos]
     planos, info = planejar_planos(plano["video"], trechos)
-    legs = legendas(palavras, trechos, vel)
+    legs = legendas(palavras, trechos, vel, pedidos)
     comp = Compositor(v, legs, info)
     dur = sum(b - a for a, b in trechos) / vel
     saida = Path(plano["saida"])

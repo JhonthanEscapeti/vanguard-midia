@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Busca opções de imagem no Google, Instagram e TikTok, pela Apify, para o Jhonathan escolher.
+
+  python buscar_imagens.py buscas.json PASTA_DO_VIDEO/opcoes/corte-NN [--teto 1.00] [--onde google,instagram,tiktok]
+
+buscas.json, com uma entrada para cada imagem do plano:
+  [{"nome": "favela-noite", "descricao": "...", "google": "favela rio noite",
+    "instagram": "favela rio", "tiktok": "favela rio noite", "por_lugar": 8}]
+
+Grava uma pasta por imagem com as opções numeradas, uma folha para olhar
+(folha-NOME.jpg) e opcoes.csv com o link de origem de cada uma.
+
+Nada daqui entra sozinho em um corte. Foto sem licença livre só vai para o banco
+de imagens quando o Jhonathan escolher o número dela. A coluna "licenca" do Google
+é a etiqueta do próprio Google, não uma garantia: confira na página de origem.
+"""
+import argparse
+import csv
+import json
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from transcrever import chamar, ler_chave
+
+GOOGLE = "simple.actor~google-images"
+INSTAGRAM = "apify~instagram-hashtag-scraper"
+TIKTOK = "deepmine~tiktok-search-api"
+LARGURA_MIN = 700            # abaixo disso a imagem fica borrada na tela
+MAX_BYTES = 25_000_000
+
+
+def rodar(ator, entrada, teto, chave):
+    """Executa um ator e devolve (itens, custo em dólares)."""
+    run = chamar(f"/acts/{ator}/runs?maxTotalChargeUsd={teto:.2f}", chave, entrada)["data"]
+    while run["status"] in ("READY", "RUNNING"):
+        time.sleep(6)
+        run = chamar(f"/actor-runs/{run['id']}", chave)["data"]
+    if run["status"] != "SUCCEEDED":
+        print(f"AVISO: {ator} terminou como {run['status']}", file=sys.stderr)
+    itens = chamar(f"/datasets/{run['defaultDatasetId']}/items?clean=true", chave)
+    return itens, float(run.get("usageTotalUsd") or 0)
+
+
+def do_google(buscas, chave, teto):
+    saida, custo = [], 0.0
+    # duas buscas: a primeira só com licença livre, a segunda sem filtro
+    for filtro, licenca in (("creativeCommons", "livre, segundo o Google"), ("any", "sem licença livre")):
+        porque = {b["google"]: b for b in buscas if b.get("google")}
+        if not porque:
+            break
+        itens, c = rodar(GOOGLE, {"queries": list(porque), "maxItems": max(b.get("por_lugar", 8) for b in buscas),
+                                  "imageSize": "large", "imageType": "photo", "usageRights": filtro,
+                                  "minWidth": 1080, "country": "BR", "language": "pt-BR"}, teto / 2, chave)
+        custo += c
+        for i in itens:
+            if i.get("type") == "image" and i.get("query") in porque and i.get("imageUrl"):
+                saida.append({"nome": porque[i["query"]]["nome"], "lugar": "Google", "licenca": licenca,
+                              "imagem": i["imageUrl"], "pagina": i.get("pageUrl"), "autor": i.get("domain")})
+    return saida, custo
+
+
+def do_instagram(buscas, chave, teto):
+    porque = {b["instagram"].lower(): b for b in buscas if b.get("instagram")}
+    if not porque:
+        return [], 0.0
+    itens, custo = rodar(INSTAGRAM, {"hashtags": list(porque), "keywordSearch": True, "resultsType": "posts",
+                                     "resultsLimit": max(b.get("por_lugar", 8) for b in buscas)}, teto, chave)
+    saida = []
+    for i in itens:
+        # o termo pode vir em campos diferentes; sem ele não dá para saber de qual imagem é
+        termo = str(i.get("searchTerm") or i.get("inputUrl") or "").lower()
+        b = porque.get(termo) or next((v for k, v in porque.items() if k in termo or k.replace(" ", "") in termo), None)
+        if b and i.get("displayUrl"):
+            saida.append({"nome": b["nome"], "lugar": "Instagram", "licenca": "sem licença livre",
+                          "imagem": i["displayUrl"], "pagina": i.get("url"), "autor": i.get("ownerUsername")})
+    return saida, custo
+
+
+def do_tiktok(buscas, chave, teto):
+    porque = {b["tiktok"]: b for b in buscas if b.get("tiktok")}
+    if not porque:
+        return [], 0.0
+    por = max(b.get("por_lugar", 8) for b in buscas)
+    itens, custo = rodar(TIKTOK, {"keywords": list(porque), "maxVideosPerKeyword": por, "includePhotoPosts": True,
+                                  "maxVideosTotal": por * len(porque)}, teto, chave)
+    saida = []
+    for i in itens:
+        b = porque.get(i.get("keyword"))
+        foto = (i.get("photos") or [None])[0] or i.get("cover")
+        if b and foto:
+            saida.append({"nome": b["nome"], "lugar": "TikTok", "licenca": "sem licença livre",
+                          "imagem": foto, "pagina": i.get("url"), "autor": i.get("author")})
+    return saida, custo
+
+
+def baixar(op):
+    """Baixa e abre a imagem. Devolve None se não for imagem ou for pequena demais."""
+    if not str(op["imagem"]).startswith("https://"):
+        return None
+    try:
+        req = urllib.request.Request(op["imagem"], headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            bruto = r.read(MAX_BYTES + 1)
+        im = cv2.imdecode(np.frombuffer(bruto, np.uint8), cv2.IMREAD_COLOR) if len(bruto) <= MAX_BYTES else None
+    except Exception:                    # site fora do ar, bloqueio, arquivo quebrado
+        return None
+    return im if im is not None and im.shape[1] >= LARGURA_MIN else None
+
+
+def folha(titulo, ops, destino):
+    """Opções numeradas, 5 por linha, com o lugar e a licença embaixo."""
+    L, A, R = 380, 317, 46               # mesma proporção da imagem no corte (1080 x 900)
+    linhas = -(-len(ops) // 5)
+    tela = np.full((60 + linhas * (A + R + 10), 5 * (L + 10) + 10, 3), 24, np.uint8)
+    cv2.putText(tela, titulo.encode("ascii", "ignore").decode(), (14, 40), cv2.FONT_HERSHEY_DUPLEX, 1, (255, 255, 255), 1, cv2.LINE_AA)
+    for k, (op, im) in enumerate(ops):
+        x, y = 10 + (k % 5) * (L + 10), 60 + (k // 5) * (A + R + 10)
+        h, w = im.shape[:2]
+        e = max(L / w, A / h)
+        m = cv2.resize(im, (max(L, round(w * e)), max(A, round(h * e))), interpolation=cv2.INTER_AREA)
+        x0, y0 = (m.shape[1] - L) // 2, int((m.shape[0] - A) * 0.35)
+        tela[y:y + A, x:x + L] = m[y0:y0 + A, x0:x0 + L]
+        cv2.rectangle(tela, (x, y), (x + 62, y + 44), (0, 0, 0), -1)
+        cv2.putText(tela, str(op["numero"]), (x + 8, y + 34), cv2.FONT_HERSHEY_DUPLEX, 1.1, (0, 220, 255), 2, cv2.LINE_AA)
+        livre = op["licenca"].startswith("livre")
+        cv2.putText(tela, f"{op['lugar']} - {'licenca livre' if livre else 'sem licenca livre'}", (x + 2, y + A + 30),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.62, (120, 230, 120) if livre else (190, 190, 190), 1, cv2.LINE_AA)
+    cv2.imwrite(str(destino), tela, [cv2.IMWRITE_JPEG_QUALITY, 88])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("buscas", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--teto", type=float, default=1.0, help="gasto máximo em dólares, somando os três lugares")
+    ap.add_argument("--onde", default="google,instagram,tiktok")
+    o = ap.parse_args()
+    buscas = json.loads(o.buscas.read_text(encoding="utf-8"))
+    nomes = [b["nome"] for b in buscas]
+    if len(set(nomes)) != len(nomes) or any(not n.replace("-", "").isalnum() for n in nomes):
+        sys.exit("ERRO: cada busca precisa de um nome diferente, só com letras, números e hífen")
+    if (o.destino / "opcoes.csv").exists():
+        sys.exit("ERRO: esta pasta já tem opções. Use outra pasta para não pagar de novo por engano.")
+    fontes = {"google": do_google, "instagram": do_instagram, "tiktok": do_tiktok}
+    onde = [x.strip() for x in o.onde.split(",") if x.strip()]
+    if not onde or set(onde) - set(fontes):
+        sys.exit("ERRO: --onde aceita google, instagram e tiktok")
+    chave = ler_chave()
+    o.destino.mkdir(parents=True, exist_ok=True)
+
+    achadas, custos = [], {}
+    for lugar in onde:
+        novas, custos[lugar] = fontes[lugar](buscas, chave, o.teto / len(onde))
+        achadas += novas
+    vistas, unicas = set(), []
+    for op in achadas:
+        if op["imagem"] not in vistas:
+            vistas.add(op["imagem"])
+            unicas.append(op)
+    with ThreadPoolExecutor(8) as ex:
+        imagens = list(ex.map(baixar, unicas))
+
+    linhas, resumo = [], {}
+    for b in buscas:
+        ops = [(op, im) for op, im in zip(unicas, imagens) if op["nome"] == b["nome"] and im is not None]
+        pasta = o.destino / b["nome"]
+        pasta.mkdir(exist_ok=True)
+        for n, (op, im) in enumerate(ops, 1):
+            op["numero"] = n
+            arq = pasta / f"{n:02d}-{op['lugar'].lower()}.jpg"
+            cv2.imwrite(str(arq), im, [cv2.IMWRITE_JPEG_QUALITY, 93])
+            linhas.append([b["nome"], n, op["lugar"], op["licenca"], f"{im.shape[1]}x{im.shape[0]}", op["autor"], op["pagina"],
+                           str(arq.relative_to(o.destino))])
+        if ops:
+            folha(b["nome"], ops, o.destino / f"folha-{b['nome']}.jpg")
+        resumo[b["nome"]] = {x: sum(op["lugar"].lower() == x for op, _ in ops) for x in onde}
+    with open(o.destino / "opcoes.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["imagem", "numero", "lugar", "licenca", "tamanho", "autor", "pagina", "arquivo"])
+        w.writerows(linhas)
+    print(json.dumps({"ok": bool(linhas), "opcoes": resumo, "achadas": len(unicas), "baixadas": len(linhas),
+                      "custo_usd": {k: round(v, 3) for k, v in custos.items()}, "total_usd": round(sum(custos.values()), 3)},
+                     ensure_ascii=False))
+    sys.exit(0 if linhas else 1)
+
+
+if __name__ == "__main__":
+    main()

@@ -184,7 +184,9 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 2. **OpenBot gera com IA**, a partir da descrição que a máquina faz para cada trecho (exemplo: "galpão de móveis numa rua de favela à noite, caminhão parado na porta, luz dramática").
 3. **Bancos de uso livre:** Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.
 
-A máquina usa Google, Instagram e TikTok só como referência do tipo de imagem que funciona. Ela não baixa imagens de lá.
+4. **Google, Instagram e TikTok**, com `buscar_imagens.py`: o bot traz opções numeradas de cada imagem, e o Jhonathan escolhe (decisão dele, 26/12/2026). Foto sem licença livre só entra no corte depois que ele escolher o número. Pinterest não: ele acha que tem pouca opção.
+
+Registre em `imagens/origem.csv` o link de origem de toda foto escolhida e escreva "escolhida pelo Jhonathan" na licença quando ela não for livre.
 
 ### O que chama atenção
 
@@ -268,7 +270,7 @@ Num computador mais forte, ou montando várias versões ao mesmo tempo, a montag
 ## 17. Pendências
 
 - Onde a máquina roda sozinha: servidor alugado ou OpenBot.
-- Usar a transcrição paga (cerca de US$ 0,66 por hora de vídeo) como padrão, para a legenda ficar sincronizada palavra por palavra.
+- Tirar um pouco do respiro (ideia do Jhonathan, 26/12/2026, a decidir): encurtar pausas longas no meio da fala, sem comer palavra. Mostrar um corte com e sem.
 - Organizar a pasta `imagens` por assunto e começar a alimentar.
 - Montar no OpenBot a geração de imagens por descrição.
 - Confirmar a velocidade (1.25x) depois de alguns cortes publicados.
