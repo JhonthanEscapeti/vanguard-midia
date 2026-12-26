@@ -1,0 +1,274 @@
+# Caderno de Cortes — Máquina de Cortes Vanguard (v1)
+
+Regras para a máquina que transforma vídeos longos (podcasts, aulas, Founder Advisor) em cortes verticais para as páginas de cortes (Reels e Daily) e para Shorts, TikTok e Kwai.
+
+Versão 1, escrita em 25/12/2026 a partir do teste com o podcast "Como aplicar o Founder Led Growth no seu negócio?" (Tribo Society) e da análise de 17 cortes de referência.
+
+---
+
+## 1. Objetivo
+
+Apresentar o Jhonathan para quem ainda não conhece ele, com cortes que param o dedo, prendem até o fim e geram comentário, salvamento e compartilhamento.
+
+A quantidade de cortes é consequência da qualidade: a máquina procura todos os momentos que passam no filtro (seção 4). A expectativa é de uns 20 cortes por hora de vídeo, mas ela nunca força um corte fraco para bater número.
+
+---
+
+## 2. Entrada
+
+- O vídeo entra na pasta `entrada`.
+- Preferência: o arquivo original da gravação (melhor qualidade e, às vezes, câmeras separadas). Se não tiver, baixar do YouTube em 1080p.
+- Junto com o vídeo, informar quem é o Jhonathan na tela (posição e roupa) e quem são os outros participantes.
+
+---
+
+## 3. Passo a passo
+
+1. **Entrada:** o vídeo entra na pasta `entrada`.
+2. **Transcrição:** a fala vira texto palavra por palavra, com o segundo de cada palavra e quem falou o quê.
+3. **Rastreio:** o Claude lê a conversa inteira com este caderno e lista todos os candidatos a corte, com nota (seção 4).
+4. **Planejamento:** para cada corte aprovado no filtro: minutos de início e fim, objetivo, 5 versões (seção 7), headlines e a descrição das imagens de baixo de cada trecho.
+5. **Imagens:** buscar primeiro na pasta `imagens`. O que faltar, o OpenBot gera com IA. Por último, bancos de uso livre (seção 10).
+6. **Montagem:** montar cada versão no modelo visual (seção 9).
+7. **Checagem:** conferir brilho, nitidez, volume, duração, legenda dentro da tela e emendas (seção 12).
+8. **Entrega:** salvar na pasta `prontos`, com a headline e a legenda do post de cada versão (seção 13).
+9. **Publicação:** a pessoa de mídia (ou o OpenBot) põe a música em alta pelo Instagram e agenda (seção 14).
+10. **Aprendizado:** registrar qual abertura, headline e imagem performaram melhor, para orientar os próximos lotes (seção 16).
+
+---
+
+## 4. Filtro de cortes
+
+### Tipos de gancho que a máquina procura
+
+1. **Pergunta direta** de quem entrevista, de preferência com número ("Quanto você ganhou?")
+2. **Número que choca** ("15 milhões", "1 bilhão por ano")
+3. **Contra o senso comum** ("bet é pior que cigarro", "meritocracia é uma loucura que contaram pra você")
+4. **História com reviravolta** (o bandido que voltou pra pedir desculpa)
+5. **Confissão** ("eu me sinto culpado com essa história")
+6. **Nome forte** (Alfredo Soares, Elon Musk, G4, André Esteves)
+7. **Bastidor ou segredo** (como algo funciona por dentro)
+8. **Método rápido** ("como achar uma brecha de mercado")
+9. **Reação forte do outro** (risada, palavrão, "nunca tinha pensado nisso")
+
+### Nota
+
+Cada candidato recebe nota de 0 a 10, olhando:
+
+- Para o dedo nos 2 primeiros segundos?
+- Deixa uma curiosidade que só fecha no fim?
+- Termina forte?
+- Dá pra entender sozinho, sem o resto do vídeo?
+- Faz a pessoa comentar, salvar ou mandar pra alguém?
+
+Só entra corte com **nota 7 ou mais**.
+
+### Objetivo de cada corte
+
+- **Alcance:** polêmica, humor, história absurda
+- **Autoridade:** método, tese, explicação de mercado
+- **Conexão:** história pessoal, confissão, origem
+
+---
+
+## 5. Estrutura do corte
+
+1. **Abertura:** pergunta curta de quem entrevista. Se não tiver, a frase mais forte do Jhonathan.
+2. **Resposta:** com número ou ideia clara.
+3. **Prova:** história ou exemplo que sustenta.
+4. **Fechamento:** reação do outro ou frase de efeito. O corte termina ali.
+
+**Duração:** de 30 segundos a 1 minuto, já com a aceleração. Sempre que der, o mais curto.
+
+**Emendas:** pode juntar trechos de momentos diferentes da conversa, desde que não mude o sentido do que foi dito.
+
+---
+
+## 6. Headline
+
+- Promete o final do corte (o desfecho que a pessoa vai querer ver).
+- Específica: nome, número ou frase entre aspas. Nunca vaga.
+- Funciona em qualquer página: fala do Jhonathan como "ele" ("ELE FATUROU R$ 15 MILHÕES COM UMA BUSCA NO PINTEREST").
+- 2 linhas, de 6 a 11 palavras.
+
+Exemplos que funcionaram nas referências:
+
+- "ALFREDO SOLTOU O VERBO: 'NINGUÉM VENCE ELE NO DEBATE'"
+- "RENATO CARIANI NUNCA TINHA PENSADO NISSO"
+- "É POR ISSO QUE OS 3 NUNCA ESTÃO JUNTOS"
+
+Exemplo que flopou (vago): "ELE É CONSIDERADO O MELHOR NO DEBATE".
+
+---
+
+## 7. As 5 versões de cada corte
+
+O miolo é o mesmo nas 5 versões. Mudam só os primeiros segundos (o gancho) e a headline.
+
+1. Abertura com a pergunta de quem entrevista
+2. Abertura com outra frase forte do próprio trecho
+3. Abertura com uma terceira frase forte do próprio trecho
+4. Abertura com uma frase emprestada de outro momento do vídeo
+5. Abertura com outra frase emprestada de outro momento do vídeo
+
+- A frase emprestada precisa combinar com o miolo e não pode mudar o sentido.
+- Quando a frase de abertura também aparece no meio do corte, ela funciona como um "spoiler" que prende.
+- Cada corte tem 3 headlines, distribuídas entre as 5 versões.
+- Nunca publicar duas versões do mesmo corte no mesmo dia, na mesma rede.
+
+---
+
+## 8. Conteúdo
+
+- **A máquina não censura conteúdo.** Palavrão, polêmica, política, nomes de terceiros e histórias pesadas entram inteiros e no contexto. A decisão e o risco são do Jhonathan.
+- Regra técnica única: nunca emendar trechos de um jeito que mude o sentido do que foi dito.
+- Palavrão fica no áudio. Na legenda, aparece escrito normalmente.
+
+---
+
+## 9. Modelo visual
+
+Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/DbuStkCRnLE/).
+
+### Formato
+
+- Vertical, 1080 × 1920, 30 quadros por segundo
+- Velocidade **1.25x** (em teste; 1.5x ficou corrido demais)
+
+### Parte de cima: o vídeo (60% da tela)
+
+- Ocupa de 0 a 1150 px de altura.
+- Enquadrado em quem está falando.
+- Quando o plano mostra duas pessoas, mostra as duas.
+- **Zoom:** aproximação lenta e contínua (de 100% a 116%) em quem fala, voltando a abrir a cada 3 a 4 segundos ou a cada troca de câmera.
+
+### Parte de baixo: a imagem de contexto (40% da tela)
+
+- Ocupa o resto da tela, de 1150 a 1920 px.
+- **Fade:** os 130 px de cima da imagem entram por cima do vídeo, em degradê, sem linha dura.
+- Regras de troca na seção 10.
+
+### Headline
+
+- Faixa **vermelha** (RGB 240, 18, 18), justa no texto.
+- Fonte de quadrinho **Bangers**, tamanho 64.
+- Letra **branca**, palavras-chave em **amarelo** (RGB 255, 236, 0), contorno preto de 4 px e sombra leve.
+- Emoji ☠️ no fim da segunda linha.
+- 2 linhas, fixa do começo ao fim.
+- **Centralizada exatamente no meio da transição** entre o vídeo e a imagem de baixo.
+
+### Legenda
+
+- Uma palavra por vez, sincronizada com a fala.
+- Fonte Bangers, tamanho 66, branca, contorno preto de 6 px.
+- Logo acima da faixa da headline (cerca de 300 px acima do fim do vídeo).
+- Sem pontuação.
+
+### Tratamento de imagem
+
+- Clarear o rosto (curva de luz), um pouco mais de contraste e cor, nitidez leve.
+- O preto do fundo continua preto (sem deixar lavado).
+
+### Áudio
+
+- Volume alto e uniforme: compressão leve e normalização em cerca de -11 LUFS.
+- Sem música: a música entra pelo Instagram na hora de postar.
+
+---
+
+## 10. Imagens de baixo
+
+### Ordem de busca
+
+1. **Pasta `imagens`:** o banco central, organizado por assunto (dinheiro, favela, famosos, empresas, luxo, móveis…). Entram aqui também as fotos que o Jhonathan ou a pessoa de mídia escolherem, inclusive de pessoas conhecidas.
+2. **OpenBot gera com IA**, a partir da descrição que a máquina faz para cada trecho (exemplo: "galpão de móveis numa rua de favela à noite, caminhão parado na porta, luz dramática").
+3. **Bancos de uso livre:** Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.
+
+A máquina usa Google, Instagram e TikTok só como referência do tipo de imagem que funciona. Ela não baixa imagens de lá.
+
+### O que chama atenção
+
+- Rosto com emoção forte, de preferência de alguém conhecido
+- Dinheiro e luxo (jatinho, casa, carro)
+- O objeto curioso da história
+
+### Regras de troca
+
+- A imagem muda quando o assunto muda, ou a cada 10 segundos mais ou menos: de 3 a 5 imagens por corte.
+- A primeira imagem (a que aparece junto com o gancho) é diferente em cada versão.
+- As versões podem reaproveitar imagens, mas nunca na mesma sequência.
+- Corte com menos de 30 segundos pode ter uma imagem fixa.
+- Cerca de 6 a 8 imagens por corte cobrem as 5 versões.
+
+---
+
+## 11. Música
+
+- Sempre adicionada pelo Instagram, na hora de postar, com volume baixo por baixo da fala.
+- Preferência por músicas em alta no estilo "slowed" (como nas referências).
+- A máquina entrega o vídeo só com a voz.
+
+---
+
+## 12. Checagem de qualidade
+
+Antes de entregar cada versão, a máquina confere:
+
+- Brilho do rosto e nitidez (corrige se estiver escuro ou mole)
+- Volume (cerca de -11 LUFS, sem estourar)
+- Duração (de 30 segundos a 1 minuto)
+- Legenda e headline dentro da tela, sem cobrir o rosto
+- Emendas sem cortar palavra no meio
+- Headline centralizada na transição
+
+---
+
+## 13. Entrega
+
+- Pasta `prontos`, um vídeo por versão.
+- Nome do arquivo: `[número do corte] - [assunto] - Versao [1 a 5].mp4`
+- Para cada versão: headline, legenda do post e sugestão de dia e rede.
+
+---
+
+## 14. Publicação
+
+- Páginas: Reels e Daily, de segunda a sexta. Cada corte também vai para Shorts, TikTok e Kwai.
+- Nunca duas versões do mesmo corte no mesmo dia, na mesma rede.
+- A música entra no app, na hora de postar.
+
+---
+
+## 15. Lotes, tempo e custo
+
+- O rastreio escolhe todos os cortes do vídeo de uma vez.
+- A montagem é feita em **lotes semanais** (de 20 a 30 versões por semana), para não montar à toa e aproveitar o que performou melhor.
+
+Estimativa para um podcast de 1 hora (cerca de 20 cortes e 100 versões):
+
+| Etapa | Tempo de máquina | Custo |
+|---|---|---|
+| Baixar o vídeo | uns 3 min | US$ 0 com o arquivo original; cerca de US$ 2,40 pelo Apify |
+| Transcrição precisa (Apify) | uns 3 min | cerca de US$ 0,66 |
+| Rastreio e planejamento (Claude) | uns 10 min | de 100 a 130 mil tokens |
+| Montagem | cerca de 1min20 por versão (de 2 a 2h15 para 100 versões numa máquina de 2 núcleos) | sem custo |
+
+Num computador mais forte, ou montando várias versões ao mesmo tempo, a montagem cai bastante.
+
+---
+
+## 16. Aprendizado
+
+- Registrar, para cada versão publicada: abertura, headline, imagem inicial, visualizações, retenção, comentários, salvamentos e compartilhamentos.
+- A cada lote, priorizar os tipos de abertura, headline e imagem que performaram melhor.
+- Revisar este caderno quando um padrão novo aparecer.
+
+---
+
+## 17. Pendências
+
+- Onde a máquina roda sozinha: servidor alugado ou OpenBot.
+- Usar a transcrição paga (cerca de US$ 0,66 por hora de vídeo) como padrão, para a legenda ficar sincronizada palavra por palavra.
+- Organizar a pasta `imagens` por assunto e começar a alimentar.
+- Montar no OpenBot a geração de imagens por descrição.
+- Confirmar a velocidade (1.25x) depois de alguns cortes publicados.

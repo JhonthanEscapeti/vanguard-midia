@@ -1,0 +1,142 @@
+{
+  "video": "../original/original.mp4",
+  "transcricao": "../transcricao.json",
+  "banco_de_imagens": "../../../imagens",
+  "saida": "../versoes",
+  "velocidade": 1.25,
+  "corte": 4,
+  "assunto": "Pinterest",
+  "correcoes": {
+    "milias": "milhões",
+    "breches": "brechas"
+  },
+  "trechos": [
+    [
+      1964.6,
+      1979.5
+    ],
+    [
+      2028.6,
+      2043.95
+    ],
+    [
+      2058.4,
+      2106.6
+    ]
+  ],
+  "versoes": [
+    {
+      "numero": 1,
+      "headline": [
+        "ELE FATUROU *R$ 15 MILHÕES*",
+        "COM UMA BUSCA NO *PINTEREST*"
+      ],
+      "imagens": [
+        {
+          "arquivo": "favela-rio.jpg",
+          "em": 0
+        },
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 12
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "abertura": [
+        2058.4,
+        2064.1
+      ],
+      "headline": [
+        "ELE FATUROU *R$ 15 MILHÕES*",
+        "COM UMA BUSCA NO *PINTEREST*"
+      ],
+      "imagens": [
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 0
+        },
+        {
+          "arquivo": "favela-rio.jpg",
+          "em": 4.5
+        },
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 16
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "abertura": [
+        2087.6,
+        2089.95
+      ],
+      "headline": [
+        "DE *2 MÓVEIS POR MÊS*",
+        "A *R$ 15 MILHÕES* POR ANO"
+      ],
+      "imagens": [
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 0
+        },
+        {
+          "arquivo": "favela-rio.jpg",
+          "em": 2
+        },
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 14
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "abertura": [
+        2048.0,
+        2055.6
+      ],
+      "headline": [
+        "ELE ACHOU UM MERCADO *QUE NINGUÉM VIU*",
+        "E FEZ *R$ 15 MILHÕES*"
+      ],
+      "imagens": [
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 0
+        },
+        {
+          "arquivo": "favela-rio.jpg",
+          "em": 6
+        },
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 18
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "abertura": [
+        2123.3,
+        2128.3
+      ],
+      "headline": [
+        "ELE ACHOU UM MERCADO *QUE NINGUÉM VIU*",
+        "E FEZ *R$ 15 MILHÕES*"
+      ],
+      "imagens": [
+        {
+          "arquivo": "favela-rio.jpg",
+          "em": 0
+        },
+        {
+          "arquivo": "moveis-palha.jpg",
+          "em": 16
+        }
+      ]
+    }
+  ]
+}

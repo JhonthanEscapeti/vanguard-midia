@@ -1,0 +1,58 @@
+# Montagem
+
+Rode sempre com o Python da instalação: `~/OpenBot/Shared/vanguard-midia/.venv/bin/python`.
+
+| Programa | Para quê |
+|---|---|
+| `transcrever.py LINK PASTA_DO_VIDEO` | Transcrição pela Apify (US$ 0,36 por hora). Com `--exata` (US$ 0,90 por hora), mede o tempo de cada palavra e diz quem falou |
+| `montar.py PLANO [--previa] [--versoes 1,3] [--paralelo 2]` | Monta as versões em `versoes/` |
+| `revisar.py PLANO` | Mede volume, brilho, duração e formato, e gera a folha de quadros |
+| `arquivar.py PASTA_DO_VIDEO PASTA_DO_DRIVE [--apagar]` | Copia para o Drive, confere e só então libera o Mac |
+
+Baixar do YouTube (quando não houver o arquivo original):
+
+```
+.venv/bin/yt-dlp -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" -o "PASTA_DO_VIDEO/original/original.mp4" LINK
+```
+
+## O plano de um corte
+
+`planos/corte-04.json`. Os tempos são segundos do vídeo original.
+
+```json
+{
+  "video": "../original/original.mp4",
+  "transcricao": "../transcricao.json",
+  "banco_de_imagens": "../../../imagens",
+  "saida": "../versoes",
+  "velocidade": 1.25,
+  "corte": 4,
+  "assunto": "Pinterest",
+  "correcoes": {"milias": "milhões"},
+  "trechos": [[1964.6, 1979.5], [2028.6, 2043.95]],
+  "versoes": [
+    {
+      "numero": 1,
+      "headline": ["ELE FATUROU *R$ 15 MILHÕES*", "COM UMA BUSCA NO *PINTEREST*"],
+      "imagens": [
+        {"arquivo": "favela-rio.jpg", "em": 0},
+        {"arquivo": "moveis-palha.jpg", "em": 12, "descricao": "móveis de palha indiana"}
+      ]
+    },
+    {
+      "numero": 2,
+      "abertura": [2071.0, 2076.5],
+      "headline": ["...", "..."],
+      "imagens": [{"arquivo": "...", "em": 0}]
+    }
+  ]
+}
+```
+
+- `trechos`: o miolo, na ordem em que toca. `abertura` toca antes do miolo.
+- `correcoes`: palavra que a transcrição errou e como ela deve sair na legenda.
+- `trechos` dentro de uma versão troca o miolo só dela.
+- `headline`: sempre 2 linhas. O que está entre `*asteriscos*` sai em amarelo. A ☠️ entra sozinha.
+- `em`: segundo do **corte pronto** (já acelerado) em que a imagem entra. A primeira é sempre 0.
+- As imagens são procuradas na pasta `imagens/` do vídeo e depois no banco.
+- O programa ajusta cada ponto de corte em até 0,3 s para cair no silêncio.
