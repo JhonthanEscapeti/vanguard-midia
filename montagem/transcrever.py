@@ -3,6 +3,7 @@
 
   python transcrever.py LINK_DO_YOUTUBE pasta/do/video [--exata] [--teto 1.00]
   python transcrever.py --converter resultado-da-apify.json pasta/do/video
+  python transcrever.py --alinhar pasta/do/video     acerta uma transcrição já gravada
 
 Grava transcricao.json (usado na montagem) e transcricao.txt (para ler).
 A chave fica em APIFY_TOKEN, no arquivo .env da raiz deste repositório.
@@ -10,15 +11,23 @@ A chave fica em APIFY_TOKEN, no arquivo .env da raiz deste repositório.
 Sem --exata (US$ 0,36 por hora, dez/2026): a Apify dá o tempo de cada frase curta
 e o programa estima o de cada palavra. A legenda pode adiantar ou atrasar um pouco.
 Com --exata (US$ 0,90 por hora): tempo medido de cada palavra e quem falou o quê.
+
+O modo --exata pode marcar todas as palavras com um atraso fixo. Por isso, depois
+de transcrever, o programa compara os tempos com o som de original/original.mp4 e
+desconta o atraso. Baixe o vídeo antes de transcrever.
 """
 import argparse
 import json
 import os
+import re
+import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
 API = "https://api.apify.com/v2"
@@ -82,28 +91,101 @@ def converter(item):
             "palavras": palavras}, linhas
 
 
+PASSO = 0.02          # segundos por ponto na comparação com o som
+FOLGA = 3.0           # maior atraso procurado, para cada lado
+
+
+def som_por_ponto(video):
+    """Volume da fala (200 a 3400 Hz) a cada PASSO, entre 0 e 1."""
+    cru = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "8000",
+                          "-af", "highpass=f=200,lowpass=f=3400", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    n = int(8000 * PASSO)
+    x = np.frombuffer(cru, np.int16)
+    x = x[: len(x) // n * n].reshape(-1, n).astype(np.float32)
+    db = 20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1)
+    baixo, alto = np.percentile(db, [5, 80])
+    return np.clip((db - baixo) / max(alto - baixo, 1), 0, 1)
+
+
+def achar_atraso(palavras, som):
+    """Quanto as palavras estão atrasadas em relação ao som, em segundos, e a nota da comparação."""
+    fala = np.zeros(len(som), np.float32)
+    for p in palavras:
+        fala[int(p["ini"] / PASSO): max(int(p["fim"] / PASSO), int(p["ini"] / PASSO) + 1)] = 1
+    a, b = fala - fala.mean(), som - som.mean()
+    k = int(FOLGA / PASSO)
+    norma = float(np.linalg.norm(a) * np.linalg.norm(b)) or 1.0
+    notas = [float(np.dot(a[k + d: len(a) - k + d], b[k: len(b) - k])) / norma for d in range(-k, k + 1)]
+    i = int(np.argmax(notas))
+    return (i - k) * PASSO, notas[i]
+
+
+def alinhar(dados, linhas, pasta):
+    """Desconta o atraso fixo da transcrição. Só mexe se o começo, o meio e o fim do vídeo concordarem."""
+    video = pasta / "original" / "original.mp4"
+    if not video.exists():
+        return linhas, "não conferido: falta original/original.mp4"
+    som = som_por_ponto(video)
+    total = len(som) * PASSO
+    partes = []
+    for i in range(3):
+        a, b = total * i / 3, total * (i + 1) / 3
+        ps = [{"ini": p["ini"] - a, "fim": p["fim"] - a} for p in dados["palavras"] if a <= p["ini"] and p["fim"] < b]
+        partes.append(achar_atraso(ps, som[int(a / PASSO): int(b / PASSO)]))
+    atrasos = [round(t, 2) for t, _ in partes]
+    if min(n for _, n in partes) < 0.15 or max(atrasos) - min(atrasos) > 0.25:
+        return linhas, f"NÃO ALINHADO: os trechos discordam {atrasos}. Confira no áudio antes de montar."
+    atraso = float(np.median(atrasos))
+    if abs(atraso) < 0.1:
+        return linhas, f"sem atraso {atrasos}"
+    for p in dados["palavras"]:
+        p["ini"], p["fim"] = round(max(p["ini"] - atraso, 0), 3), round(max(p["fim"] - atraso, 0), 3)
+    dados["atraso_descontado"] = round(dados.get("atraso_descontado", 0) + atraso, 2)
+
+    def mover(m):
+        t = max(float(m[1]) - atraso, 0)
+        return f"[{t:8.2f} | {int(t // 60):02d}:{int(t % 60):02d}]"
+    return [re.sub(r"^\[\s*([\d.]+) \| \d+:\d+\]", mover, linha) for linha in linhas], f"descontado {atraso:.2f} s {atrasos}"
+
+
+def realinhar(pasta):
+    arq, txt = pasta / "transcricao.json", pasta / "transcricao.txt"
+    dados, linhas = json.loads(arq.read_text(encoding="utf-8")), txt.read_text(encoding="utf-8").splitlines()
+    linhas, relato = alinhar(dados, linhas, pasta)
+    if relato.startswith("descontado"):
+        arq.write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+        txt.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    print(json.dumps({"alinhamento": relato}, ensure_ascii=False))
+
+
 def gravar(item, pasta):
     pasta.mkdir(parents=True, exist_ok=True)
     dados, linhas = converter(item)
+    linhas, relato = alinhar(dados, linhas, pasta)
     (pasta / "transcricao.json").write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
     (pasta / "transcricao.txt").write_text("\n".join(linhas) + "\n", encoding="utf-8")
     print(json.dumps({"ok": True, "palavras": len(dados["palavras"]),
-                      "tempo_das_palavras": dados["tempo_das_palavras"], "fim_em_segundos": dados["palavras"][-1]["fim"]}))
+                      "tempo_das_palavras": dados["tempo_das_palavras"], "alinhamento": relato, "fim_em_segundos": dados["palavras"][-1]["fim"]}, ensure_ascii=False))
 
 
 def main():
     ap = argparse.ArgumentParser(description="Transcreve um vídeo pela Apify.")
     ap.add_argument("link", nargs="?")
-    ap.add_argument("pasta", type=Path)
+    ap.add_argument("pasta", type=Path, nargs="?")
+    ap.add_argument("--alinhar", type=Path, metavar="PASTA", help="acerta o atraso de uma transcrição já gravada")
     ap.add_argument("--converter", type=Path, help="usa um resultado da Apify já baixado")
     ap.add_argument("--exata", action="store_true", help="tempo medido por palavra e quem falou (custa mais)")
     ap.add_argument("--teto", type=float, default=1.0, help="gasto máximo em dólares")
     o = ap.parse_args()
+    if o.alinhar:
+        return realinhar(o.alinhar)
+    if o.converter and not o.pasta:       # com um argumento só, ele é a pasta
+        o.link, o.pasta = None, Path(o.link or ".")
     if o.converter:
         bruto = json.loads(o.converter.read_text(encoding="utf-8"))
         return gravar(bruto[0] if isinstance(bruto, list) else bruto, o.pasta)
-    if not o.link:
-        ap.error("falta o link do YouTube")
+    if not o.link or not o.pasta:
+        ap.error("diga o link do YouTube e a pasta do vídeo")
     if (o.pasta / "transcricao.json").exists():
         sys.exit("ERRO: este vídeo já tem transcricao.json. Apague ou renomeie para pagar outra.")
     chave = ler_chave()
