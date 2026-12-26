@@ -60,8 +60,9 @@ def baixar(link, pasta):
     if destino.exists():
         sys.exit(f"ERRO: já existe {destino}. Não baixo por cima.")
     destino.parent.mkdir(parents=True, exist_ok=True)
+    # "lang" primeiro garante o áudio original, e não uma dublagem do YouTube.
     # VP9 antes de AV1: o chip M2 abre VP9 por hardware e AV1 não.
-    if ytdlp("--cookies", ACESSO, "-f", "bv*+ba/b", "-S", "res:2160,vcodec:vp9,acodec:aac",
+    if ytdlp("--cookies", ACESSO, "-f", "bv*+ba/b", "-S", "lang,res:2160,vcodec:vp9,acodec:aac",
              "--merge-output-format", "mp4", "--remux-video", "mp4", "-o", destino, link):
         sys.exit("ERRO: o download falhou. Se o YouTube pediu login, a conta precisa entrar de novo com --login.")
     info = json.loads(subprocess.run(

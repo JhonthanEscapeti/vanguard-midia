@@ -107,10 +107,12 @@ def main():
     if (o.pasta / "transcricao.json").exists():
         sys.exit("ERRO: este vídeo já tem transcricao.json. Apague ou renomeie para pagar outra.")
     chave = ler_chave()
-    entrada = {"urls": [o.link], "language": "pt", "wordTimestamps": True, "vocabulary": VOCABULARIO,
-               "saveSubtitles": False, "saveTranscriptFiles": False}
-    if o.exata:
+    entrada = {"urls": [o.link], "language": "pt", "wordTimestamps": True, "saveSubtitles": False,
+               "saveTranscriptFiles": False}
+    if o.exata:  # este modo recusa a lista de nomes (vocabulary)
         entrada.update(speakerLabels=True, speakerQuality="accurate")
+    else:
+        entrada["vocabulary"] = VOCABULARIO
     run = chamar(f"/acts/{ATOR}/runs?maxTotalChargeUsd={o.teto}", chave, entrada)["data"]
     print(f"transcrevendo (execução {run['id']})...", flush=True)
     while run["status"] in ("READY", "RUNNING"):
