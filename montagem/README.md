@@ -9,11 +9,13 @@ Rode sempre com o Python da instalação: `~/OpenBot/Shared/vanguard-midia/.venv
 | `revisar.py PLANO` | Mede volume, brilho, duração e formato, e gera a folha de quadros |
 | `arquivar.py PASTA_DO_VIDEO PASTA_DO_DRIVE [--apagar]` | Copia para o Drive, confere e só então libera o Mac |
 
-Baixar do YouTube (quando não houver o arquivo original):
+Baixar do YouTube (quando não houver o arquivo original), na maior qualidade que o vídeo tiver, até 4K:
 
 ```
-.venv/bin/yt-dlp -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]" -o "PASTA_DO_VIDEO/original/original.mp4" LINK
+.venv/bin/python montagem/baixar.py LINK PASTA_DO_VIDEO
 ```
+
+Antes da primeira vez, o Jhonathan roda `baixar.py --login` no Terminal. Ele lê só o perfil do Chrome chamado "Cortes", que tem a conta secundária do YouTube. O acesso fica em `.youtube-cookies.txt`, que vale como senha.
 
 ## O plano de um corte
 

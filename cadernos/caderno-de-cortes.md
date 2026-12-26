@@ -17,7 +17,7 @@ A quantidade de cortes é consequência da qualidade: a máquina procura todos o
 ## 2. Entrada
 
 - O vídeo entra na pasta `entrada`.
-- Preferência: o arquivo original da gravação (melhor qualidade e, às vezes, câmeras separadas). Se não tiver, baixar do YouTube em 1080p.
+- Preferência: o arquivo original da gravação (melhor qualidade e, às vezes, câmeras separadas). Se não tiver, baixar do YouTube na maior qualidade que o vídeo tiver, até 4K.
 - Junto com o vídeo, informar quem é o Jhonathan na tela (posição e roupa) e quem são os outros participantes.
 
 ---
