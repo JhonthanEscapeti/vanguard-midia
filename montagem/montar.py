@@ -99,18 +99,34 @@ def carregar_palavras(caminho, correcoes=None):
     return [(p["ini"], p["fim"], trocas.get(limpar_palavra(p["palavra"]), p["palavra"])) for p in dados["palavras"]]
 
 
+def tempo_medido(caminho):
+    return json.loads(Path(caminho).read_text(encoding="utf-8")).get("tempo_das_palavras") == "medido"
+
+
 # ---------------------------------------------------------------- áudio
 
-def encaixar_no_silencio(video, t, janela=0.3):
-    """Move o ponto de corte para o instante mais quieto por perto."""
-    ini = max(t - janela, 0)
+def encaixar_no_silencio(video, t, palavras=(), janela=0.3):
+    """Move o ponto de corte para o instante mais quieto por perto.
+
+    Com `palavras` (tempos medidos), o ponto não sai do vão entre a palavra de
+    antes e a de depois. Sem isso ele pode engolir ou incluir uma palavra.
+    """
+    ini, fim = t - janela, t + janela
+    antes = [f for i, f, _ in palavras if (i + f) / 2 < t]
+    depois = [i for i, f, _ in palavras if (i + f) / 2 >= t]
+    if antes:
+        ini = max(ini, min(antes[-1], t))
+    if depois:
+        fim = min(fim, max(depois[0], t))
+    # 0,05 s de sobra para cada lado: a média abaixo precisa de 5 pontos
+    ini, fim = max(ini - 0.05, 0), fim + 0.05
     bruto = subprocess.run(
-        ["ffmpeg", "-v", "error", "-ss", f"{ini:.3f}", "-t", f"{2 * janela:.3f}", "-i", video,
+        ["ffmpeg", "-v", "error", "-ss", f"{ini:.3f}", "-t", f"{fim - ini:.3f}", "-i", video,
          "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
         check=True, capture_output=True).stdout
     a = np.frombuffer(bruto, np.int16).astype(np.float32)
     n = len(a) // 160
-    if n < 10:
+    if n < 8:
         return t
     rms = np.sqrt((a[: n * 160].reshape(n, 160) ** 2).mean(1))
     k = 5
@@ -430,10 +446,12 @@ def montar_versao(plano, v, previa=False):
     for a, b in pedidos:
         if b <= a:
             raise ErroDePlano(f"trecho invertido: {a}-{b}")
-    trechos = [(encaixar_no_silencio(plano["video"], a), encaixar_no_silencio(plano["video"], b))
+    palavras = carregar_palavras(plano["transcricao"], plano.get("correcoes"))
+    medidas = palavras if tempo_medido(plano["transcricao"]) else ()
+    trechos = [(encaixar_no_silencio(plano["video"], a, medidas), encaixar_no_silencio(plano["video"], b, medidas))
                for a, b in pedidos]
     planos, info = planejar_planos(plano["video"], trechos)
-    legs = legendas(carregar_palavras(plano["transcricao"], plano.get("correcoes")), trechos, vel)
+    legs = legendas(palavras, trechos, vel)
     comp = Compositor(v, legs, info)
     dur = sum(b - a for a, b in trechos) / vel
     saida = Path(plano["saida"])

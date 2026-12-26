@@ -57,4 +57,4 @@ Antes da primeira vez, o Jhonathan roda `baixar.py --login` no Terminal. Ele lê
 - `headline`: sempre 2 linhas. O que está entre `*asteriscos*` sai em amarelo. A ☠️ entra sozinha.
 - `em`: segundo do **corte pronto** (já acelerado) em que a imagem entra. A primeira é sempre 0.
 - As imagens são procuradas na pasta `imagens/` do vídeo e depois no banco.
-- O programa ajusta cada ponto de corte em até 0,3 s para cair no silêncio.
+- O programa ajusta cada ponto de corte em até 0,3 s para cair no silêncio. Com a transcrição `--exata`, ele não sai do vão entre duas palavras.
