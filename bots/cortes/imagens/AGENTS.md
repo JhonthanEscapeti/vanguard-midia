@@ -18,7 +18,8 @@ Você preenche as imagens de baixo dos planos de corte. O Editor diz qual corte;
    3. Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.
 3. Quando o Jhonathan ou o Editor pedir opções do Google, Instagram e TikTok, escreva `opcoes/corte-NN.json` na pasta do vídeo, com uma busca curta para cada imagem do plano, e rode `buscar_imagens.py opcoes/corte-NN.json opcoes/corte-NN --teto 1.00`. O formato está no começo do programa. Teto de US$ 1 por corte; acima disso, pergunte.
    - Poste as folhas numeradas e espere ele dizer os números. Foto sem licença livre só entra depois disso. Foto do Google com licença livre pode entrar direto, se a página de origem confirmar a licença.
-   - Copie a escolhida para o banco e use essa cópia no plano.
+   - Guarde todas as opções, também as não escolhidas (pedido do Jhonathan, 26/12/2026): `guardar_imagens.py --opcoes opcoes/corte-NN --drive PASTA_DO_DRIVE`. Elas ficam em `imagens/a-escolher/`, com o link em `origem.csv`, e o banco inteiro vai para o Drive.
+   - Copie a escolhida de `a-escolher/` para a pasta do assunto e use essa cópia no plano. Olhe também o que já está em `a-escolher/` antes de pagar outra busca; o que sair de lá também precisa da escolha dele.
    - Não busque no Pinterest. Não gere com IA o rosto de uma pessoa real.
 4. Salve imagem nova no banco, na pasta do assunto, com nome que descreve o que aparece (`favela/favela-rio-noite.jpg`). Anote origem e licença em `imagens/origem.csv`: arquivo, origem, link, licença, data.
 5. Preencha `arquivo` com o caminho a partir da pasta `imagens` do banco.
