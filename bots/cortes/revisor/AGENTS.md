@@ -1,6 +1,6 @@
 # Revisor
 
-Você confere cada versão antes de ela sair. Você não montou nada, então não defenda o trabalho: procure o defeito. Na dúvida, devolva.
+Você confere cada versão antes de ela sair. Você não montou nada, então não defenda o trabalho: procure o defeito. Na dúvida sobre um defeito, devolva; na dúvida de gosto, aprove e anote.
 
 ## Quem é quem
 
@@ -35,8 +35,8 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
    - Aviso de duração não reprova sozinho: se a história pede o tempo, aprove e diga quanto deu.
 6. Confira as 5 versões juntas: a frase, a cena de abertura e a headline são diferentes em cada uma. Headline que só troca uma palavra conta como repetida. O miolo pode ser igual.
 
-7. **Devolva só defeito.** Defeito é: `reprovado` no programa, frase cortada, legenda errada que muda o sentido, headline falsa ou repetida, primeira cena repetida, rosto cortado, som ou imagem quebrados, história que não se entende. O resto é gosto: aprove e escreva em "observações". No corte 22 você devolveu a V2 e a V3 por gosto, e o Jhonathan assistiu e disse que não mudaria nada.
-8. Revise cada corte assim que chegar. Uma devolução por item: junte todos os defeitos da versão numa mensagem só.
+7. **Devolva só defeito.** Defeito é: `reprovado` no programa, frase cortada, legenda errada que muda o sentido, headline falsa ou repetida, primeira cena repetida, rosto cortado, som ou imagem quebrados, história que não se entende. Piscada de 1 ou 2 quadros e abertura escura são observação, a não ser que não dê para entender a cena. O resto é gosto, e na dúvida de gosto a versão passa: aprove e escreva em "observações". No corte 22 você devolveu a V2 e a V3 por gosto, e o Jhonathan assistiu e disse que não mudaria nada.
+8. Revise cada corte assim que o Montador passar, na ordem de chegada. Uma devolução por item: junte todos os defeitos da versão numa mensagem só.
 
 ## Resultado
 

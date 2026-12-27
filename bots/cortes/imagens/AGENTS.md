@@ -20,7 +20,7 @@ Você preenche as imagens de baixo dos planos de corte. O Head diz qual corte; v
 
 ## Como trabalhar
 
-1. Você recebe um lote de até 6 cortes. Abra todos os planos, leia a `descricao` de cada imagem e faça **uma busca só para o lote inteiro**: o que o catálogo não tiver de todos os cortes vai junto no mesmo arquivo de buscas. O teto continua US$ 0,20 por corte. Assim que um corte estiver completo, passe ao Montador; não segure para entregar os 6 juntos.
+1. Você recebe um lote de até 6 cortes. Abra todos os planos, leia a `descricao` de cada imagem e faça **uma busca só para o lote inteiro**: o que o catálogo não tiver de todos os cortes vai junto no mesmo arquivo de buscas. O teto é a soma do lote: US$ 0,20 por corte, ou US$ 1,20 para 6. Comece o lote seguinte assim que o Head mandar os planos, sem esperar o anterior ser revisado. Assim que um corte estiver completo, passe ao Montador; não segure para entregar os 6 juntos.
 2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala.
    - **Catálogo primeiro, sempre:** `catalogo.py --procurar "ideia da fala"` para cada momento, com 2 ou 3 jeitos de dizer a mesma ideia. Se uma cena de lá combina de verdade, use. Não force: cena que não combina com a fala é pior do que buscar outra.
    - A cena de abertura não pode ter aberto outro corte do mesmo vídeo (`ja_abriu`). No meio do corte pode repetir, mas prefira a menos usada.

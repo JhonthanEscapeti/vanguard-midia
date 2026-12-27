@@ -257,7 +257,7 @@ Antes de entregar cada versão, o Revisor confere:
 ## 15. Lotes, tempo e custo
 
 - O rastreio escolhe todos os cortes do vídeo de uma vez.
-- A montagem é feita em **lotes semanais** (de 20 a 30 versões por semana), para não montar à toa e aproveitar o que performou melhor.
+- A montagem é feita **de noite, em lotes de 6 cortes** (30 versões). Meta do Jhonathan: 30 cortes com 5 versões cada, das 22h às 6h.
 
 Estimativa para um podcast de 1 hora (cerca de 20 cortes e 100 versões):
 
