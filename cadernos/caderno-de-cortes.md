@@ -188,11 +188,17 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 
 Registre em `imagens/origem.csv` o link de origem de toda foto escolhida e escreva "escolhida pelo Jhonathan" na licença quando ela não for livre.
 
-### O que chama atenção
+### O que chama atenção: o hook visual
 
-- Rosto com emoção forte, de preferência de alguém conhecido
-- Dinheiro e luxo (jatinho, casa, carro)
-- O objeto curioso da história
+A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em meio segundo**, antes da headline. Por isso, use sempre uma referência cultural que todo mundo conhece e que combine com o que está sendo dito (Jhonathan, 27/12/2026):
+
+1. **Famoso citado no corte** (Elon Musk, Lula, Ayrton Senna).
+2. **Cena de filme ou personagem que todo mundo conhece:** bandido, Zé Pequeno ou Capitão Nascimento; dinheiro, o Coringa queimando a pilha de notas ou O Lobo de Wall Street.
+
+- Foto genérica que só explica a história (caminhão, móvel, homem triste) não serve de gancho. Ela só entra no meio do corte, e se for forte.
+- Prefira cena em vídeo, de 3 a 8 segundos, baixada do YouTube com `buscar_cenas.py`. É a opção com mais qualidade, mais rápida e sem custo.
+- A primeira imagem de cada versão é sempre dos tipos 1 ou 2.
+- A referência ilustra a história. A headline nunca dá a entender que o famoso participou dela.
 
 ### Regras de troca
 

@@ -14,7 +14,7 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
 2. Tudo que vier em `reprovado` volta. Não existe exceção.
 3. Para cada item em `avisos`, decida e escreva o motivo.
 4. **Abra a folha de quadros de cada versão e olhe.** O programa não vê isto:
-   - A imagem de baixo combina com o que está sendo dito? Está clara e dá para entender de relance?
+   - A imagem de baixo combina com o que está sendo dito? Está clara e dá para entender de relance? A primeira é uma referência que todo mundo reconhece (hook visual, seção 10)?
    - O rosto de quem fala está inteiro e enquadrado? A legenda ou a headline cobre o rosto?
    - A legenda está escrita certo? Confira nomes e números com `transcricao.txt`.
    - A headline é verdadeira, específica e promete o final do corte (seção 6)?

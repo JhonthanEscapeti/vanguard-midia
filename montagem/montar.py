@@ -134,6 +134,58 @@ def encaixar_no_silencio(video, t, palavras=(), janela=0.3):
     return ini + (int(np.argmin(media)) + k / 2) * 0.01
 
 
+def pausas(video, a, b, minima):
+    """[(ini, fim)] dos silêncios entre a e b que passam de `minima` segundos."""
+    bruto = subprocess.run(
+        ["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", video,
+         "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+        check=True, capture_output=True).stdout
+    som = np.frombuffer(bruto, np.int16).astype(np.float32)
+    n = len(som) // 160
+    db = 20 * np.log10(np.sqrt((som[: n * 160].reshape(n, 160) ** 2).mean(1)) + 1)
+    # 26 dB abaixo da fala alta: respiração e chiado contam como pausa, fala baixa não
+    quieto = np.concatenate([[False], db < np.percentile(db, 90) - 26, [False]])
+    muda = np.flatnonzero(quieto[1:] != quieto[:-1])
+    return [(a + i / 100, a + f / 100) for i, f in zip(muda[::2], muda[1::2]) if (f - i) / 100 > minima]
+
+
+def tirar_respiro(video, trechos, pedidos, maximo):
+    """Encurta para `maximo` segundos cada pausa que passa disso.
+
+    Só tira do meio do silêncio, e a sobra fica nos dois lados, para não comer
+    o começo nem o fim de palavra. Devolve os trechos e os pedidos já divididos.
+    """
+    novos, novos_pedidos = [], []
+    for (a, b), (pa, pb) in zip(trechos, pedidos):
+        for i, f in pausas(video, a, b, maximo + 0.08):     # menos que isso nem se nota
+            corte_a, corte_b = i + maximo * 0.6, f - maximo * 0.4
+            if corte_a - a < 0.3 or b - corte_b < 0.3:
+                continue
+            meio = (corte_a + corte_b) / 2
+            novos.append((a, corte_a))
+            novos_pedidos.append((pa, meio))
+            a, pa = corte_b, meio
+        novos.append((a, b))
+        novos_pedidos.append((pa, pb))
+    return novos, novos_pedidos
+
+
+def adiantar(em, antes, depois, vel):
+    """Passa o `em` de uma imagem, contado no corte com respiro, para o corte sem ele."""
+    resta, novo, d = em * vel, 0.0, list(depois)
+    for a, b in antes:
+        t = a + min(resta, b - a)
+        while d and d[0][0] >= a - 1e-6 and d[0][1] <= b + 1e-6:
+            a1, b1 = d.pop(0)
+            novo += min(max(t - a1, 0), b1 - a1)
+            if b1 >= b - 1e-6:
+                break
+        resta -= b - a
+        if resta < 0:
+            break
+    return novo / vel
+
+
 def montar_audio(video, trechos, vel, destino):
     entradas, filtros = [], []
     for i, (a, b) in enumerate(trechos):
@@ -366,6 +418,89 @@ def imagem_de_baixo(arquivo):
     return cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
 
 
+class CenaDeBaixo:
+    """Vídeo na parte de baixo: toca sem som, em velocidade normal, e recomeça se acabar.
+
+    `inicio` é o segundo da cena em que ele começa. As tarjas pretas de filme saem,
+    e o corte fica centralizado no rosto, quando há um. `foco` (0 a 1) manda no lugar dele.
+    """
+
+    def __init__(self, arquivo, inicio=0.0, foco=None):
+        self.arquivo, self.inicio = arquivo, float(inicio)
+        cap = cv2.VideoCapture(arquivo)
+        self.fps = cap.get(cv2.CAP_PROP_FPS) or 30
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        primeiro = int(self.inicio * self.fps)
+        if total - primeiro < self.fps:
+            raise ErroDePlano(f"a cena tem menos de 1 segundo a partir do início pedido: {arquivo}")
+        amostras = []
+        for i in np.linspace(primeiro, min(total - 1, primeiro + int(6 * self.fps)), 9).astype(int):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(i))
+            ok, q = cap.read()
+            if ok:
+                amostras.append(q)
+        cap.release()
+        if not amostras:
+            raise ErroDePlano(f"não consegui ler a cena: {arquivo}")
+        luz = np.max([a.max(2) for a in amostras], 0)
+        linhas = np.flatnonzero(np.percentile(luz, 97, 1) > 12)
+        colunas = np.flatnonzero(np.percentile(luz, 97, 0) > 12)
+        alt, larg = luz.shape
+        y0, y1, x0, x1 = 0, alt, 0, larg
+        if len(linhas) > alt * 0.4 and len(colunas) > larg * 0.3:
+            y0, y1, x0, x1 = linhas[0], linhas[-1] + 1, colunas[0], colunas[-1] + 1
+            # a compressão mancha a borda da tarja: entra 4 px onde havia uma
+            y0, y1 = y0 + 4 * (y0 > 0), y1 - 4 * (y1 < alt)
+            x0, x1 = x0 + 4 * (x0 > 0), x1 - 4 * (x1 < larg)
+        self.alt = H - (TOPO_H - FADE)
+        esc = max(W / (x1 - x0), self.alt / (y1 - y0))
+        if foco is None:
+            det = Rostos(larg, alt)
+            rostos = [max(r, key=lambda x: x[2]) for r in map(det.achar, amostras) if r]
+            centro = float(np.median([x + w / 2 for x, _, w, _ in rostos])) if rostos else (x0 + x1) / 2
+        else:
+            centro = x0 + float(foco) * (x1 - x0)
+        vx = float(np.clip(centro - W / esc / 2, x0, x1 - W / esc))
+        vy = (y0 + y1) / 2 - self.alt / esc / 2
+        self.m = np.float32([[esc, 0, -vx * esc], [0, esc, -vy * esc]])
+        self.cap, self.lido, self.atual, self.volta = None, -1, None, 0
+
+    def quadro(self, t):
+        alvo = int((self.inicio + max(t, 0)) * self.fps) - self.volta
+        if self.cap is None:
+            self.cap = cv2.VideoCapture(self.arquivo)
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, alvo)
+            self.lido = alvo - 1
+        while self.lido < alvo:
+            ok, q = self.cap.read()
+            if not ok:                              # acabou: volta para o início pedido
+                comeco = int(self.inicio * self.fps)
+                self.volta += self.lido + 1 - comeco
+                alvo = comeco
+                self.cap.set(cv2.CAP_PROP_POS_FRAMES, comeco)
+                self.lido = comeco - 1
+                continue
+            self.lido += 1
+            if self.lido == alvo:
+                self.atual = cv2.warpAffine(q, self.m, (W, self.alt), flags=cv2.INTER_LINEAR,
+                                            borderMode=cv2.BORDER_REPLICATE)
+        return self.atual
+
+
+class FotoDeBaixo:
+    def __init__(self, arquivo):
+        self.img = imagem_de_baixo(arquivo)
+
+    def quadro(self, t):
+        return self.img
+
+
+def abrir_de_baixo(im):
+    if Path(im["arquivo"]).suffix.lower() in (".mp4", ".mov", ".webm", ".mkv"):
+        return CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"))
+    return FotoDeBaixo(im["arquivo"])
+
+
 class Camada:
     """Texto com transparência, pronto para colar num quadro."""
 
@@ -385,7 +520,7 @@ class Camada:
 class Compositor:
     def __init__(self, versao, legs, info):
         self.vw, self.vh, _ = info
-        self.imagens = [(im.get("em", 0), imagem_de_baixo(im["arquivo"])) for im in versao["imagens"]]
+        self.imagens = [(im.get("em", 0), abrir_de_baixo(im)) for im in versao["imagens"]]
         self.legs = legs
         self.cache = {}
         self.headline = Camada(desenhar_headline(versao["headline"]), W / 2, FAIXA_Y)
@@ -397,7 +532,8 @@ class Compositor:
     def quadro(self, q, plano, t_fonte, t_corte):
         out = np.empty((H, W, 3), np.uint8)
         out[:TOPO_H] = enquadrar(q, plano, t_fonte, self.vw, self.vh)
-        baixo = [im for em, im in self.imagens if em <= t_corte + 1e-6][-1]
+        em, cena = [x for x in self.imagens if x[0] <= t_corte + 1e-6][-1]
+        baixo = cena.quadro(t_corte - em)
         ini = TOPO_H - FADE
         out[ini:TOPO_H] = cv2.blendLinear(out[ini:TOPO_H].copy(), baixo[:FADE].copy(), self.desce, self.sobe)
         out[TOPO_H:] = baixo[FADE:]
@@ -433,8 +569,8 @@ def quadros(video, trechos, vel, planos, fps):
                     q = cap.retrieve()[1]
             if q is None:
                 raise ErroDePlano(f"o vídeo acabou antes do trecho {a:.1f}-{b:.1f}")
-            p = next((p for p in planos if p["ini"] - 0.02 <= alvo / fps < p["fim"] - 0.02
-                      and a - 0.05 <= p["ini"] <= b), None)
+            servem = [p for p in planos if p["ini"] - 0.02 <= alvo / fps < p["fim"] - 0.02]
+            p = next((p for p in servem if a - 0.05 <= p["ini"] <= b), servem[0] if servem else None)
             yield q, p or min(planos, key=lambda p: abs(p["ini"] - t)), t, t_corte
             n += 1
         base = fim
@@ -455,6 +591,11 @@ def montar_versao(plano, v, previa=False):
     trechos = [(encaixar_no_silencio(plano["video"], a, medidas), encaixar_no_silencio(plano["video"], b, medidas))
                for a, b in pedidos]
     planos, info = planejar_planos(plano["video"], trechos)
+    respiro = v.get("respiro", plano.get("respiro"))
+    if respiro is not None:
+        inteiros = trechos
+        trechos, pedidos = tirar_respiro(plano["video"], trechos, pedidos, float(respiro))
+        v = {**v, "imagens": [{**im, "em": adiantar(im.get("em", 0), inteiros, trechos, vel)} for im in v["imagens"]]}
     legs = legendas(palavras, trechos, vel, pedidos)
     comp = Compositor(v, legs, info)
     dur = sum(b - a for a, b in trechos) / vel

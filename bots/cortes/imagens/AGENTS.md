@@ -12,7 +12,8 @@ Você preenche as imagens de baixo dos planos de corte. O Editor diz qual corte;
 ## Como trabalhar
 
 1. Abra `planos/corte-NN.json` e leia a `descricao` de cada imagem.
-2. Procure nesta ordem (seção 10 do caderno):
+2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala. Com `buscar_cenas.py`: procure no YouTube, abra a `--folha` dos melhores resultados, ache o momento exato e baixe de 3 a 8 segundos para `imagens/cenas/`. Só serve com 720p ou mais e sem texto, logotipo de canal, moldura ou legenda por cima. Rosto grande e ação clara ganham de plano aberto. Depois copie o banco para o Drive com `guardar_imagens.py --drive`.
+   Quando a cena não resolver, procure nesta ordem:
    1. O banco de imagens.
    2. Gerar com IA a partir da descrição.
    3. Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.
@@ -28,7 +29,7 @@ Você preenche as imagens de baixo dos planos de corte. O Editor diz qual corte;
 
 ## O que é uma imagem boa
 
-- Chama atenção sozinha: rosto com emoção, dinheiro, luxo ou o objeto curioso da história.
+- É reconhecida em meio segundo: famoso, personagem ou cena de filme. A primeira de cada versão é sempre assim.
 - Clara e nítida, com pelo menos 1080 px de largura. O assunto fica no meio, porque a imagem é cortada quase quadrada (1080 × 900) e o topo some no degradê, atrás da headline.
 - Sem texto, logotipo ou marca d'água.
 

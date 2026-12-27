@@ -22,10 +22,11 @@ from arquivar import soma
 BANCO = Path("~/OpenBot/Shared/Cortes/imagens").expanduser()
 CAMPOS = ["arquivo", "origem", "link", "licença", "data"]
 FOTOS = {".jpg", ".jpeg", ".png", ".webp"}
+CENAS = {".mp4", ".mov", ".webm", ".mkv"}
 
 
-def fotos(pasta):
-    return [a for a in sorted(pasta.rglob("*")) if a.is_file() and a.suffix.lower() in FOTOS and not a.name.startswith(".")]
+def fotos(pasta, tipos=FOTOS):
+    return [a for a in sorted(pasta.rglob("*")) if a.is_file() and a.suffix.lower() in tipos and not a.name.startswith(".")]
 
 
 def guardar(opcoes, banco):
@@ -68,7 +69,7 @@ def copiar(banco, drive):
     if not drive.parent.is_dir():
         sys.exit(f"ERRO: a pasta do Drive não existe: {drive.parent}")
     copiadas, diferentes = 0, []
-    for a in [*fotos(banco), *([banco / "origem.csv"] if (banco / "origem.csv").exists() else [])]:
+    for a in [*fotos(banco, FOTOS | CENAS), *([banco / "origem.csv"] if (banco / "origem.csv").exists() else [])]:
         b = drive / a.relative_to(banco)
         if b.exists() and b.stat().st_size == a.stat().st_size and a.name != "origem.csv":
             continue
