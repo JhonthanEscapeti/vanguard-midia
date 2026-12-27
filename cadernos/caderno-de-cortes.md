@@ -205,11 +205,12 @@ A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em 
 
 ### Regras de troca
 
-- A imagem muda quando o assunto muda, ou a cada 10 segundos mais ou menos: de 3 a 5 imagens por corte.
+- **Com cenas em vídeo** (o padrão, aprovado pelo Jhonathan no corte 22 em 27/12/2026): a cena troca junto com a fala, a cada 3 a 6 segundos, de 8 a 14 por corte. Cada uma ilustra o que está sendo dito naquele segundo.
+- Só com fotos: a imagem muda quando o assunto muda, ou a cada 10 segundos mais ou menos, de 3 a 5 por corte.
 - A primeira imagem (a que aparece junto com o gancho) é diferente em cada versão.
 - As versões podem reaproveitar imagens, mas nunca na mesma sequência.
 - Corte com menos de 30 segundos pode ter uma imagem fixa.
-- Cerca de 6 a 8 imagens por corte cobrem as 5 versões.
+- As versões do mesmo corte usam as mesmas cenas em outra ordem ou com outra abertura: não é preciso buscar cena para cada versão.
 
 ---
 
