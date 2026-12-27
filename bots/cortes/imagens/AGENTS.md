@@ -12,7 +12,7 @@ Você preenche as imagens de baixo dos planos de corte. O Editor diz qual corte;
 ## Como trabalhar
 
 1. Abra `planos/corte-NN.json` e leia a `descricao` de cada imagem.
-2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala. Com `buscar_cenas.py`: procure no YouTube, abra a `--folha` dos melhores resultados, ache o momento exato e baixe de 3 a 8 segundos para `imagens/cenas/`. Abra um vídeo por vez e no máximo uns 8 por corte, para o YouTube não derrubar o login; se ele pedir login, pare e avise. Só serve com 720p ou mais e sem texto, logotipo de canal, moldura ou legenda por cima. Rosto grande e ação clara ganham de plano aberto. Depois copie o banco para o Drive com `guardar_imagens.py --drive`.
+2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala. Com `buscar_cenas.py`: procure no YouTube, abra a `--folha` dos melhores resultados, ache o momento exato e baixe de 3 a 8 segundos para `imagens/cenas/`. Abra um vídeo por vez e no máximo uns 8 por corte, para o YouTube não derrubar o login; se ele pedir login, pare e use o `--tiktok` (até US$ 0,20 por corte). Só serve com 720p ou mais e sem texto, logotipo de canal, moldura ou legenda por cima. Rosto grande e ação clara ganham de plano aberto. Depois copie o banco para o Drive com `guardar_imagens.py --drive`.
    Quando a cena não resolver, procure nesta ordem:
    1. O banco de imagens.
    2. Gerar com IA a partir da descrição.
