@@ -79,6 +79,8 @@ def revisar(plano, v):
     if pico > PICO_MAX:
         r["reprovado"].append(f"áudio estourando (pico {pico} dB)")
 
+    v = m.tempos_da_versao(plano, v, float(plano.get("velocidade", 1.25)))[-1]     # o `em` de verdade, sem o respiro
+
     # quadros: 24 pontos do corte, mais o meio de cada imagem de baixo
     ems = [im.get("em", 0) for im in v["imagens"]]
     for im in v["imagens"]:
@@ -119,15 +121,22 @@ def revisar(plano, v):
 
     for im in v["imagens"]:
         nome = Path(im["arquivo"]).name
-        b = m.imagem_de_baixo(im["arquivo"])
-        cinza = cv2.cvtColor(b, cv2.COLOR_BGR2GRAY)
-        if cinza.mean() < IMAGEM_MIN:
-            r["reprovado"].append(f"imagem escura: {nome} (brilho {cinza.mean():.0f}, mínimo {IMAGEM_MIN})")
-        if cv2.Laplacian(cinza, cv2.CV_64F).var() < IMAGEM_NITIDEZ_MIN:
+        fonte = m.abrir_de_baixo(im)
+        if isinstance(fonte, m.CenaDeBaixo):
+            # numa cena vale o conjunto: um quadro escuro ou borrado entre dois planos é normal
+            quadros, largura = [fonte.quadro(t) for t in np.linspace(0, 3, 7)], fonte.largura
+        else:
+            quadros = [fonte.quadro(0)]
+            with m.Image.open(im["arquivo"]) as orig:
+                largura = orig.width
+        cinzas = [cv2.cvtColor(q, cv2.COLOR_BGR2GRAY) for q in quadros]
+        brilho = float(np.median([c.mean() for c in cinzas]))
+        if brilho < IMAGEM_MIN:
+            r["reprovado"].append(f"imagem escura: {nome} (brilho {brilho:.0f}, mínimo {IMAGEM_MIN})")
+        if max(cv2.Laplacian(c, cv2.CV_64F).var() for c in cinzas) < IMAGEM_NITIDEZ_MIN:
             r["avisos"].append(f"imagem pouco nítida: {nome}")
-        with m.Image.open(im["arquivo"]) as orig:
-            if orig.width < IMAGEM_LARGURA_MIN:
-                r["avisos"].append(f"imagem pequena: {nome} ({orig.width}px de largura)")
+        if largura < IMAGEM_LARGURA_MIN:
+            r["avisos"].append(f"imagem pequena: {nome} ({largura}px de largura)")
     limites = ems + [dur]
     maior = max(b - a for a, b in zip(limites, limites[1:]))
     if dur >= 30 and maior > 15:

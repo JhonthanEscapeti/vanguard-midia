@@ -454,6 +454,7 @@ class CenaDeBaixo:
             # a compressão mancha a borda da tarja: entra 4 px onde havia uma
             y0, y1 = y0 + 4 * (y0 > 0), y1 - 4 * (y1 < alt)
             x0, x1 = x0 + 4 * (x0 > 0), x1 - 4 * (x1 < larg)
+        self.largura = int(x1 - x0)
         self.alt = H - (TOPO_H - FADE)
         esc = max(W / (x1 - x0), self.alt / (y1 - y0))
         if foco is None:
@@ -579,9 +580,11 @@ def quadros(video, trechos, vel, planos, fps):
     cap.release()
 
 
-def montar_versao(plano, v, previa=False):
-    t0 = time.time()
-    vel = float(plano.get("velocidade", 1.25))
+def tempos_da_versao(plano, v, vel):
+    """Encaixa os trechos no silêncio, tira o respiro e acerta o `em` das imagens.
+
+    Devolve (palavras, trechos com respiro, trechos finais, pedidos, versão com o `em` final).
+    """
     pedidos = [list(map(float, x)) for x in (v.get("trechos") or plano["trechos"])]
     if v.get("abertura"):
         pedidos.insert(0, list(map(float, v["abertura"])))
@@ -590,14 +593,21 @@ def montar_versao(plano, v, previa=False):
             raise ErroDePlano(f"trecho invertido: {a}-{b}")
     palavras = carregar_palavras(plano["transcricao"], plano.get("correcoes"))
     medidas = palavras if tempo_medido(plano["transcricao"]) else ()
-    trechos = [(encaixar_no_silencio(plano["video"], a, medidas), encaixar_no_silencio(plano["video"], b, medidas))
-               for a, b in pedidos]
-    planos, info = planejar_planos(plano["video"], trechos)
+    inteiros = [(encaixar_no_silencio(plano["video"], a, medidas), encaixar_no_silencio(plano["video"], b, medidas))
+                for a, b in pedidos]
+    trechos = inteiros
     respiro = v.get("respiro", plano.get("respiro", RESPIRO))
     if respiro:
-        inteiros = trechos
-        trechos, pedidos = tirar_respiro(plano["video"], trechos, pedidos, float(respiro))
+        trechos, pedidos = tirar_respiro(plano["video"], inteiros, pedidos, float(respiro))
         v = {**v, "imagens": [{**im, "em": adiantar(im.get("em", 0), inteiros, trechos, vel)} for im in v["imagens"]]}
+    return palavras, inteiros, trechos, pedidos, v
+
+
+def montar_versao(plano, v, previa=False):
+    t0 = time.time()
+    vel = float(plano.get("velocidade", 1.25))
+    palavras, inteiros, trechos, pedidos, v = tempos_da_versao(plano, v, vel)
+    planos, info = planejar_planos(plano["video"], inteiros)
     legs = legendas(palavras, trechos, vel, pedidos)
     comp = Compositor(v, legs, info)
     dur = sum(b - a for a, b in trechos) / vel
