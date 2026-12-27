@@ -1,6 +1,8 @@
 # Aprendizados da operação de cortes
 
-O Editor e o Revisor anotam aqui, uma linha por aprendizado, com data e prova. O Editor lê este arquivo antes de escolher cortes. Quando um padrão se repete, o Jhonathan decide se vira regra no caderno.
+> Cópia inicial. O arquivo que os bots leem e escrevem é `~/OpenBot/Shared/Cortes/aprendizados.md`, no Mac.
+
+O Head e o Revisor anotam aqui, uma linha por aprendizado, com data e prova. Os 4 bots leem este arquivo antes de trabalhar. Quando um padrão se repete, o Jhonathan decide se vira regra no caderno.
 
 Formato: `- AAAA-MM-DD | vídeo e corte | o que aconteceu | o que fazer daqui pra frente`
 
@@ -12,6 +14,7 @@ Formato: `- AAAA-MM-DD | vídeo e corte | o que aconteceu | o que fazer daqui pr
 - 2026-12-25 | Tribocast, Pinterest | as 5 versões abriam com a mesma imagem | primeira imagem diferente em cada versão
 - 2026-12-27 | Tribocast, bandido | foto genérica explica, mas não para o dedo | imagem de baixo é referência cultural: filme, personagem ou famoso
 - 2026-12-27 | Tribocast, lista de 29 | cortes encurtados até perto de 30 s ficaram confusos; o 22, com 51 s, funciona | história completa e clara vem antes do tempo
+- 2026-12-27 | cenas | buscar no YouTube derruba o login | cena vem do catálogo ou do TikTok; YouTube só baixa o podcast
 
 ## O que performou
 

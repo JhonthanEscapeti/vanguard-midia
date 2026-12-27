@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 DESTINOS = {"aprovados": "Prontos", "original": "Arquivo", "imagens": "Arquivo", "planos": "Arquivo"}
-SOLTOS = ("transcricao.json", "transcricao.txt", "lista-de-cortes.md")
+SOLTOS = ("transcricao.json", "transcricao.txt", "lista-de-cortes.md", "andamento.md")
 
 
 def soma(arq):

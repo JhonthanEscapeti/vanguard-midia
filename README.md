@@ -7,7 +7,7 @@ Regras, bots e programas da operação de mídia da Vanguard. Vídeos, imagens e
 | `cadernos/` | As regras de cada conteúdo. Hoje: caderno de cortes. |
 | `bots/cortes/` | As instruções dos 4 bots de cortes no OpenBot. |
 | `montagem/` | Os programas: transcrever, montar, revisar e arquivar. |
-| `aprendizados/` | O que funcionou e o que não funcionou, anotado pelos bots. |
+| `aprendizados/` | O caderno de aprendizados até 27/12/2026. O vivo fica no Mac, em `~/OpenBot/Shared/Cortes/aprendizados.md`. |
 
 ## Instalar num Mac
 

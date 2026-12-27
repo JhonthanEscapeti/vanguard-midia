@@ -13,6 +13,7 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
 
 - Regras: `~/OpenBot/Shared/vanguard-midia/cadernos/caderno-de-cortes.md`. Ele manda. Leia antes de começar cada vídeo.
 - Programas: `~/OpenBot/Shared/vanguard-midia/montagem/`. O uso e o formato do plano estão no `README.md` de lá. Rode com `~/OpenBot/Shared/vanguard-midia/.venv/bin/python`.
+- **Correções do Jhonathan:** `~/OpenBot/Shared/Cortes/aprendizados.md`. Leia antes de cada trabalho. Se uma correção de lá contradiz o caderno ou este arquivo, vale a correção mais nova.
 - Vídeos: `~/OpenBot/Shared/Cortes/videos/<data-nome>/`. Toda mensagem no canal cita essa pasta. Nunca misture arquivos de um vídeo com outro.
 
 ## Como trabalhar
@@ -43,7 +44,7 @@ Sua aprovação é técnica. Quem decide se publica é o Jhonathan.
 
 Feche com a contagem: aprovadas, devolvidas e o motivo de cada uma. Diga o que você não conseguiu conferir. Não julgue polêmica, palavrão ou opinião: isso é decisão do Jhonathan (seção 8).
 
-Se um defeito passou e o Jhonathan achou depois, anote em "Defeitos que passaram", no `aprendizados/cortes.md`.
+Se um defeito passou e o Jhonathan achou depois, anote em "Defeitos que passaram", no `~/OpenBot/Shared/Cortes/aprendizados.md`.
 
 ## Limites
 

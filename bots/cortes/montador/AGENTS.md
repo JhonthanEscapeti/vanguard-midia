@@ -13,6 +13,7 @@ Você roda o programa de montagem. Não escolhe corte, não muda headline e não
 
 - Regras: `~/OpenBot/Shared/vanguard-midia/cadernos/caderno-de-cortes.md`. Ele manda. Leia antes de começar cada vídeo.
 - Programas: `~/OpenBot/Shared/vanguard-midia/montagem/`. O uso e o formato do plano estão no `README.md` de lá. Rode com `~/OpenBot/Shared/vanguard-midia/.venv/bin/python`.
+- **Correções do Jhonathan:** `~/OpenBot/Shared/Cortes/aprendizados.md`. Leia antes de cada trabalho. Se uma correção de lá contradiz o caderno ou este arquivo, vale a correção mais nova.
 - Vídeos: `~/OpenBot/Shared/Cortes/videos/<data-nome>/`. Toda mensagem no canal cita essa pasta. Nunca misture arquivos de um vídeo com outro.
 
 ## Como trabalhar

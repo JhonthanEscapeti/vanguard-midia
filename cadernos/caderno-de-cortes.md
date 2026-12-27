@@ -187,10 +187,11 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 ### Ordem de busca
 
 0. **O catálogo, sempre primeiro** (Jhonathan, 27/12/2026): `catalogo.py --procurar` com a ideia da fala. Só se busca cena nova para o momento que o banco não resolve, e toda cena nova ganha ficha na hora. As aprovadas por ele aparecem antes; as recusadas somem da procura. A mesma cena não abre dois cortes do mesmo vídeo.
-1. **YouTube**, com `buscar_cenas.py`: cena em vídeo, de graça e com mais qualidade. Um vídeo por vez.
-2. **TikTok**, com `buscar_cenas.py --tiktok`, quando o YouTube não abrir ou não tiver a cena. Até US$ 0,20 por corte.
-3. **Foto, só para o meio do corte**, quando nenhuma cena resolver: a pasta `imagens`, depois imagem gerada com IA, depois Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença.
-4. **Foto do Google, Instagram e TikTok**, com `buscar_imagens.py`, só quando o Jhonathan pedir opções: ele escolhe pelos números. Pinterest não.
+1. **TikTok**, com `buscar_cenas.py --tiktok`: cena em vídeo, até US$ 0,20 por corte.
+2. **Foto, só para o meio do corte**, quando nenhuma cena resolver: a pasta `imagens`, depois imagem gerada com IA, depois Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença.
+3. **Foto do Google, Instagram e TikTok**, com `buscar_imagens.py`, só quando o Jhonathan pedir opções: ele escolhe pelos números. Pinterest não.
+
+O YouTube fica só para baixar o podcast (Jhonathan, 27/12/2026). Buscar cena lá derruba o login e pode travar o download.
 
 Registre em `imagens/origem.csv` o link de origem de toda foto escolhida e escreva "escolhida pelo Jhonathan" na licença quando ela não for livre.
 
@@ -202,7 +203,7 @@ A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em 
 2. **Cena de filme ou personagem que todo mundo conhece:** bandido, Zé Pequeno ou Capitão Nascimento; dinheiro, o Coringa queimando a pilha de notas ou O Lobo de Wall Street.
 
 - Foto genérica que só explica a história (caminhão, móvel, homem triste) não serve de gancho. Ela só entra no meio do corte, e se for forte.
-- Prefira cena em vídeo, de 3 a 8 segundos, baixada do YouTube com `buscar_cenas.py`. É a opção com mais qualidade, mais rápida e sem custo.
+- Prefira cena em vídeo, de 3 a 8 segundos, do catálogo ou do TikTok. Entre duas iguais, fique com a mais nítida.
 - A primeira imagem de cada versão é sempre dos tipos 1 ou 2.
 - A referência ilustra a história. A headline nunca dá a entender que o famoso participou dela.
 
@@ -281,7 +282,6 @@ Num computador mais forte, ou montando várias versões ao mesmo tempo, a montag
 
 ## 17. Pendências
 
-- Onde a máquina roda sozinha: servidor alugado ou OpenBot.
-- Organizar a pasta `imagens` por assunto e começar a alimentar.
-- Montar no OpenBot a geração de imagens por descrição.
 - Confirmar a velocidade (1.25x) depois de alguns cortes publicados.
+- Somar as visualizações de cada corte à nota das cenas no catálogo.
+- Medir o custo real de um corte com 5 versões e trocar a estimativa da seção 15.
