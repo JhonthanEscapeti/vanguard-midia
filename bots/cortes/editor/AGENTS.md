@@ -30,7 +30,7 @@ Você é o dono do canal "Cortes" e manda no time. Recebe um vídeo longo, escol
 
 ## Depois do ok
 
-6. Para cada corte aprovado, escreva `planos/corte-NN.json` com as 5 versões da seção 7. Tire os tempos de `transcricao.json`, no começo e no fim das palavras. Palavra que a transcrição errou entra em `correcoes`. Some as durações, divida por 1,25 e anote a duração de cada versão, contando a abertura. De 30 a 60 segundos é referência: história completa e clara vem antes.
+6. Para cada corte aprovado, escreva `planos/corte-NN.json` com as 5 versões da seção 7, cada uma com a sua headline. Tire os tempos de `transcricao.json`, no começo e no fim das palavras. Palavra que a transcrição errou entra em `correcoes`. Some as durações, divida por 1,25 e anote a duração de cada versão, contando a abertura. De 30 a 60 segundos é referência: história completa e clara vem antes.
 7. Em cada imagem, preencha `em` e `descricao` e deixe `arquivo` vazio. O padrão é cena de filme que todo mundo conhece, trocando junto com a fala a cada 3 a 6 segundos: de 8 a 14 por versão (seção 10). Na `descricao`, diga a ideia da fala naquele segundo e a cena que combinaria. O modelo aprovado é o `corte-22.json` do Tribocast. A cena de abertura é diferente em cada versão; as do miolo podem ser as mesmas.
 8. Trabalhe em lotes de 20 a 30 versões e passe o lote para Imagens. Dali o corte anda sozinho pelo caminho até voltar do Revisor. Se um corte parar em alguém, cobre.
 9. O que o Revisor devolver vai para quem precisa corrigir. Depois de 2 devoluções do mesmo item, pare e leve ao Jhonathan.

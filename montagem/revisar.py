@@ -167,15 +167,23 @@ def revisar(plano, v):
     return r
 
 
-def aberturas_repetidas(plano):
-    """{versão: motivo} de quem abre com a mesma cena de uma versão anterior. O miolo pode repetir."""
-    primeiras, repetidas = {}, {}
+def repetidas(plano):
+    """{versão: [motivos]} de quem repete a cena de abertura ou a headline de uma versão anterior.
+
+    O miolo pode repetir.
+    """
+    cenas, headlines, motivos = {}, {}, {}
     for v in plano["versoes"]:
-        nome = Path(v["imagens"][0]["arquivo"]).name
-        if nome in primeiras:
-            repetidas[v["numero"]] = f"abre com a mesma cena da versão {primeiras[nome]} ({nome})"
-        primeiras.setdefault(nome, v["numero"])
-    return repetidas
+        n = v["numero"]
+        cena = Path(v["imagens"][0]["arquivo"]).name
+        texto = " ".join(re.findall(r"\w+", " ".join(v["headline"]).lower()))
+        if cena in cenas:
+            motivos.setdefault(n, []).append(f"abre com a mesma cena da versão {cenas[cena]} ({cena})")
+        if texto in headlines:
+            motivos.setdefault(n, []).append(f"headline igual à da versão {headlines[texto]}")
+        cenas.setdefault(cena, n)
+        headlines.setdefault(texto, n)
+    return motivos
 
 
 def main():
@@ -186,10 +194,9 @@ def main():
     plano = m.carregar_plano(o.plano)
     quais = {int(x) for x in o.versoes.split(",")} if o.versoes else None
     res = [revisar(plano, v) for v in plano["versoes"] if quais is None or v["numero"] in quais]
-    repetidas = aberturas_repetidas(plano)
+    motivos = repetidas(plano)
     for r in res:
-        if r["versao"] in repetidas:
-            r["reprovado"].append(repetidas[r["versao"]])
+        r["reprovado"] += motivos.get(r["versao"], [])
     print(json.dumps({"versoes": res}, ensure_ascii=False, indent=2))
     sys.exit(1 if any(r["reprovado"] for r in res) else 0)
 

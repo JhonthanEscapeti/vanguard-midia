@@ -33,7 +33,7 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
    - Dá para entender sozinho, sem ter visto o vídeo? Dá para saber quem fala de quê, o que aconteceu e como terminou? Se ficou confuso, devolva e diga qual peça falta, mesmo que a duração esteja certa.
    - Termina forte?
    - Aviso de duração não reprova sozinho: se a história pede o tempo, aprove e diga quanto deu.
-6. Confira as 5 versões juntas: a frase e a cena de abertura são diferentes em cada uma. O miolo pode ser igual.
+6. Confira as 5 versões juntas: a frase, a cena de abertura e a headline são diferentes em cada uma. Headline que só troca uma palavra conta como repetida. O miolo pode ser igual.
 
 ## Resultado
 

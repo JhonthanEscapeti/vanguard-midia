@@ -107,7 +107,7 @@ Exemplo que flopou (vago): "ELE É CONSIDERADO O MELHOR NO DEBATE".
 
 ## 7. As 5 versões de cada corte
 
-O miolo é o mesmo nas 5 versões. Mudam só os primeiros segundos (o gancho) e a headline.
+O miolo é o mesmo nas 5 versões. Mudam a frase de abertura, a primeira imagem e a headline.
 
 1. Abertura com a pergunta de quem entrevista
 2. Abertura com outra frase forte do próprio trecho
@@ -117,7 +117,7 @@ O miolo é o mesmo nas 5 versões. Mudam só os primeiros segundos (o gancho) e 
 
 - A frase emprestada precisa combinar com o miolo e não pode mudar o sentido.
 - Quando a frase de abertura também aparece no meio do corte, ela funciona como um "spoiler" que prende.
-- Cada corte tem 3 headlines, distribuídas entre as 5 versões.
+- **Cada versão tem a sua headline e a sua primeira imagem, sem repetir nenhuma** (Jhonathan, 27/12/2026). A headline muda de ângulo, não só de palavra: a pessoa que viu uma versão não pode achar que é o mesmo post.
 - Nunca publicar duas versões do mesmo corte no mesmo dia, na mesma rede.
 
 ---
