@@ -8,14 +8,19 @@
 A ordem é essa: procurar, olhar a folha para achar o momento e baixar só os
 segundos escolhidos, em até 1080p e sem som. O link e o trecho ficam em
 origem.csv, na pasta de cima da cena. Usa o mesmo acesso do baixar.py.
+
+Um pedido por vez: muitos ao mesmo tempo fazem o YouTube derrubar o login. Se
+outro já estiver rodando, este espera a vez.
 """
 import argparse
 import csv
 import datetime
+import fcntl
 import json
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import cv2
@@ -29,8 +34,13 @@ MAXIMO = 20          # segundos por cena
 def ytdlp(*args):
     if not ACESSO.exists():
         sys.exit("ERRO: falta o login. O Jhonathan precisa rodar: baixar.py --login")
+    fila = open(Path(tempfile.gettempdir()) / "buscar-cenas.fila", "w")
+    fcntl.flock(fila, fcntl.LOCK_EX)
     r = subprocess.run([sys.executable, "-m", "yt_dlp", "--remote-components", "ejs:github", "--no-playlist",
-                        "--cookies", str(ACESSO), "--no-warnings", *map(str, args)], capture_output=True, text=True)
+                        "--cookies", str(ACESSO), "--no-warnings", "--sleep-requests", "1", *map(str, args)],
+                       capture_output=True, text=True)
+    time.sleep(3)
+    fila.close()
     if r.returncode:
         sys.exit(f"ERRO do YouTube: {r.stderr.strip()[-600:]}")
     return r.stdout
