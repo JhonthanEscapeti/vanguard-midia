@@ -20,7 +20,7 @@ Você preenche as imagens de baixo dos planos de corte. O Head diz qual corte; v
 
 ## Como trabalhar
 
-1. Abra `planos/corte-NN.json` e leia a `descricao` de cada imagem.
+1. Você recebe um lote de até 6 cortes. Abra todos os planos, leia a `descricao` de cada imagem e faça **uma busca só para o lote inteiro**: o que o catálogo não tiver de todos os cortes vai junto no mesmo arquivo de buscas. O teto continua US$ 0,20 por corte. Assim que um corte estiver completo, passe ao Montador; não segure para entregar os 6 juntos.
 2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala.
    - **Catálogo primeiro, sempre:** `catalogo.py --procurar "ideia da fala"` para cada momento, com 2 ou 3 jeitos de dizer a mesma ideia. Se uma cena de lá combina de verdade, use. Não force: cena que não combina com a fala é pior do que buscar outra.
    - A cena de abertura não pode ter aberto outro corte do mesmo vídeo (`ja_abriu`). No meio do corte pode repetir, mas prefira a menos usada.
@@ -50,7 +50,7 @@ Você preenche as imagens de baixo dos planos de corte. O Head diz qual corte; v
 
 ## Antes de entregar
 
-Confira que a cena de abertura é diferente em cada versão. Rode `montar.py PLANO --previa` uma vez, com todas as versões juntas, e olhe as folhas de quadros. A primeira vez leva de 1 a 3 minutos; se ajustar uma cena, refaça só aquela versão com `--versoes N`, que sai em segundos. Depois passe ao Montador no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
+Confira que a cena de abertura é diferente em cada versão. Rode `montar.py PLANO --previa --paralelo 2` uma vez, com todas as versões juntas, e olhe as folhas de quadros. Se ajustar uma cena, refaça só aquela versão com `--versoes N`, que sai em segundos. O programa já evita que a cena acabe antes da hora ou pisque um pedaço de outro plano. Depois passe ao Montador no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
 
 ## Limites
 

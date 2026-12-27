@@ -443,10 +443,9 @@ def analisar_cenas(versoes, pasta):
     for v in versoes:
         for im in filter(eh_cena, v["imagens"]):
             st = Path(im["arquivo"]).stat()
-            chave = f"{im['arquivo']}|{st.st_size}|{int(st.st_mtime)}|{im.get('inicio', 0)}|{im.get('foco')}"
+            chave = f"3|{im['arquivo']}|{st.st_size}|{int(st.st_mtime)}|{im.get('inicio', 0)}|{im.get('foco')}"
             if chave not in sabidas:
-                c = CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"))
-                sabidas[chave] = [c.fps, c.largura, c.m.tolist()]
+                sabidas[chave] = CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco")).medida
             im["medida"] = sabidas[chave]
     if len(sabidas) > antes:
         tmp = Path(pasta) / f"cenas.{os.getpid()}.tmp"
@@ -552,22 +551,48 @@ def imagem_de_baixo(arquivo):
     return cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
 
 
-class CenaDeBaixo:
-    """Vídeo na parte de baixo: toca sem som, em velocidade normal, e recomeça se acabar.
+def caber(trocas, total, inicio, dura, quadro, pisca=0.35):
+    """(início, velocidade) para a cena preencher `dura` segundos sem recomeçar nem piscar.
 
+    Pisca quando a troca de plano cai colada no começo ou no fim: aparece um resto de
+    outro plano por menos de `pisca` segundos.
+    """
+    fim_util = total - 2 * quadro
+    colada = [c for c in trocas if inicio < c < inicio + pisca]
+    if colada and fim_util - colada[-1] >= dura * 0.5:
+        inicio = colada[-1]
+    fim = min(inicio + dura, fim_util)
+    colada = [c for c in trocas if fim - pisca < c <= fim]
+    if colada and colada[0] - inicio >= dura * 0.5:
+        fim = colada[0] - quadro
+    # falta cena: começa antes, mas sem entrar no plano anterior; o que faltar, desacelera
+    limite = max([c for c in trocas if c <= inicio + 1e-6], default=0.0)
+    inicio = max(min(inicio, fim - dura), limite)
+    return inicio, max(min((fim - inicio) / dura, 1.0), 0.5)
+
+
+class CenaDeBaixo:
+    """Vídeo na parte de baixo: toca sem som, em velocidade normal.
+
+    Com `dura` (os segundos que ele fica na tela), começa um pouco antes ou desacelera
+    para não acabar no meio nem piscar um pedaço de outro plano. Ver `caber`.
     `inicio` é o segundo da cena em que ele começa. As tarjas pretas de filme saem,
     e o corte fica centralizado no rosto, quando há um. `foco` (0 a 1) manda no lugar dele.
     """
 
-    def __init__(self, arquivo, inicio=0.0, foco=None, medida=None):
+    def __init__(self, arquivo, inicio=0.0, foco=None, medida=None, dura=None):
         self.arquivo, self.inicio = arquivo, float(inicio)
         self.alt = H - (TOPO_H - FADE)
-        self.fps, self.largura, m = medida or self.medir(foco)
+        self.medida = medida or self.medir(foco)
+        self.fps, self.largura, m, self.total, self.trocas = self.medida
         self.m = np.float32(m)
+        self.vel = 1.0
+        if dura:
+            self.inicio, self.vel = caber(self.trocas, self.total / self.fps, self.inicio, dura, 1 / self.fps)
         self.cap, self.lido, self.atual, self.volta = None, -1, None, 0
 
     def medir(self, foco):
-        """[qps, largura útil, enquadramento]. Demora 1 s, e por isso `analisar_cenas` guarda."""
+        """[qps, largura útil, enquadramento, quadros, trocas de plano]. Demora, e por isso `analisar_cenas` guarda."""
         arquivo = self.arquivo
         cap = cv2.VideoCapture(arquivo)
         fps = cap.get(cv2.CAP_PROP_FPS) or 30
@@ -581,6 +606,18 @@ class CenaDeBaixo:
             ok, q = cap.read()
             if ok:
                 amostras.append(q)
+        cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        trocas, ant, difs, lidos = [], None, [], 0
+        while True:
+            ok, q = cap.read()
+            if not ok:
+                break
+            mini = cv2.cvtColor(cv2.resize(q, (64, 36)), cv2.COLOR_BGR2GRAY).astype(np.int16)
+            dif = 0.0 if ant is None else float(np.abs(mini - ant).mean())
+            # filme a 24 qps guardado em 60 tem quadro repetido: compara com a maior mudança recente
+            if trocou_de_camera(dif, max(difs, default=0.0)):
+                trocas.append(round(lidos / fps, 3))
+            ant, difs, lidos = mini, [*difs, dif][-6:], lidos + 1
         cap.release()
         if not amostras:
             raise ErroDePlano(f"não consegui ler a cena: {arquivo}")
@@ -603,10 +640,11 @@ class CenaDeBaixo:
             centro = x0 + float(foco) * (x1 - x0)
         vx = float(np.clip(centro - W / esc / 2, x0, x1 - W / esc))
         vy = (y0 + y1) / 2 - self.alt / esc / 2
-        return [float(fps), int(x1 - x0), [[float(esc), 0, float(-vx * esc)], [0, float(esc), float(-vy * esc)]]]
+        return [float(fps), int(x1 - x0), [[float(esc), 0, float(-vx * esc)], [0, float(esc), float(-vy * esc)]],
+                lidos, trocas]
 
     def quadro(self, t):
-        alvo = int((self.inicio + max(t, 0)) * self.fps) - self.volta
+        alvo = int((self.inicio + max(t, 0) * self.vel) * self.fps + 1e-6) - self.volta
         if self.cap is None:
             self.cap = cv2.VideoCapture(self.arquivo)
             self.cap.set(cv2.CAP_PROP_POS_FRAMES, alvo)
@@ -639,9 +677,9 @@ def eh_cena(im):
     return Path(im["arquivo"]).suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")
 
 
-def abrir_de_baixo(im):
+def abrir_de_baixo(im, dura=None):
     if eh_cena(im):
-        return CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"), im.get("medida"))
+        return CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"), im.get("medida"), dura)
     return FotoDeBaixo(im["arquivo"])
 
 
@@ -662,8 +700,9 @@ class Camada:
 
 
 class Compositor:
-    def __init__(self, versao, legs):
-        self.imagens = [(im.get("em", 0), abrir_de_baixo(im)) for im in versao["imagens"]]
+    def __init__(self, versao, legs, dur):
+        ems = [im.get("em", 0) for im in versao["imagens"]]
+        self.imagens = [(a, abrir_de_baixo(im, max(b - a, 0.1))) for im, a, b in zip(versao["imagens"], ems, [*ems[1:], dur])]
         self.legs = legs
         self.cache = {}
         self.headline = Camada(desenhar_headline(versao["headline"]), W / 2, FAIXA_Y)
@@ -846,7 +885,7 @@ def codificador():
     return PROCESSADOR
 
 
-CHIP = ["-c:v", "h264_videotoolbox", "-profile:v", "high", "-b:v", "14M", "-maxrate", "20M", "-bufsize", "28M"]
+CHIP = ["-c:v", "h264_videotoolbox", "-profile:v", "high", "-b:v", "9M", "-maxrate", "14M", "-bufsize", "18M"]
 PROCESSADOR = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20"]
 
 
@@ -856,8 +895,8 @@ def montar_versao(plano, v, dados, tempos, planos, topos=None, codec=PROCESSADOR
     vel = float(plano.get("velocidade", 1.25))
     palavras, inteiros, trechos, pedidos, v = tempos
     grupos = agrupar(inteiros, trechos)
-    comp = Compositor(v, legendas(palavras, trechos, vel, pedidos))
     dur = sum(b - a for a, b in trechos) / vel
+    comp = Compositor(v, legendas(palavras, trechos, vel, pedidos), dur)
     saida = Path(plano["saida"])
     nome = nome_da_versao(plano, v)
 
@@ -962,10 +1001,10 @@ def montar_corte(caminho, o, codec):
                 avisar(corte=corte, versao=v["numero"], ok=True, **tarefa.result())
             except Exception as e:
                 falhou(v, e)
-    # a parte de cima só serve para refazer versão nos dias seguintes
-    for velho in pasta.glob("topo-*.mp4"):
-        if time.time() - velho.stat().st_mtime > 2 * 86400:
-            velho.unlink()
+    # 150 MB por corte, e refazer leva segundos: não vale guardar
+    if not falhas:
+        for topo in pasta.glob("topo-*.mp4"):
+            topo.unlink()
     avisar(corte=corte, etapa="fim", falhas=falhas, segundos_de_maquina=round(time.time() - t0, 1))
     return falhas
 

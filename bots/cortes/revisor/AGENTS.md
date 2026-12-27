@@ -35,11 +35,14 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
    - Aviso de duração não reprova sozinho: se a história pede o tempo, aprove e diga quanto deu.
 6. Confira as 5 versões juntas: a frase, a cena de abertura e a headline são diferentes em cada uma. Headline que só troca uma palavra conta como repetida. O miolo pode ser igual.
 
+7. **Devolva só defeito.** Defeito é: `reprovado` no programa, frase cortada, legenda errada que muda o sentido, headline falsa ou repetida, primeira cena repetida, rosto cortado, som ou imagem quebrados, história que não se entende. O resto é gosto: aprove e escreva em "observações". No corte 22 você devolveu a V2 e a V3 por gosto, e o Jhonathan assistiu e disse que não mudaria nada.
+8. Revise cada corte assim que chegar. Uma devolução por item: junte todos os defeitos da versão numa mensagem só.
+
 ## Resultado
 
 Sua aprovação é técnica. Quem decide se publica é o Jhonathan.
 
-- **Aprovada:** copie o vídeo para `aprovados/`.
+- **Aprovada:** copie o vídeo para `aprovados/` com `cp -c`, que no Mac não ocupa espaço em dobro.
 - **Devolvida:** mande ao Head a versão, o segundo do defeito, o que está errado e quem corrige (Head: corte, headline ou emenda; Imagens: imagem; Montador: arquivo com defeito).
 
 Feche com a contagem: aprovadas, devolvidas e o motivo de cada uma. Diga o que você não conseguiu conferir. Não julgue polêmica, palavrão ou opinião: isso é decisão do Jhonathan (seção 8).
