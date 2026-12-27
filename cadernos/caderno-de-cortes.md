@@ -16,7 +16,7 @@ A quantidade de cortes é consequência da qualidade: a máquina procura todos o
 
 ## 2. Entrada
 
-- O vídeo entra na pasta `entrada`.
+- O link ou o arquivo chega no canal "Cortes", e o Head cria a pasta do vídeo.
 - Preferência: o arquivo original da gravação (melhor qualidade e, às vezes, câmeras separadas). Se não tiver, baixar do YouTube na maior qualidade que o vídeo tiver, até 4K.
 - Junto com o vídeo, informar quem é o Jhonathan na tela (posição e roupa) e quem são os outros participantes.
 
@@ -24,14 +24,14 @@ A quantidade de cortes é consequência da qualidade: a máquina procura todos o
 
 ## 3. Passo a passo
 
-1. **Entrada:** o vídeo entra na pasta `entrada`.
+1. **Entrada:** o link ou o arquivo chega no canal "Cortes".
 2. **Transcrição:** a fala vira texto palavra por palavra, com o segundo de cada palavra e quem falou o quê.
-3. **Rastreio:** o Claude lê a conversa inteira com este caderno e lista todos os candidatos a corte, com nota (seção 4).
-4. **Planejamento:** para cada corte aprovado no filtro: minutos de início e fim, objetivo, 5 versões (seção 7), headlines e a descrição das imagens de baixo de cada trecho.
-5. **Imagens:** buscar primeiro na pasta `imagens`. O que faltar, o OpenBot gera com IA. Por último, bancos de uso livre (seção 10).
+3. **Rastreio:** o Head lê a conversa inteira com este caderno e lista todos os candidatos a corte, com nota (seção 4). **O Jhonathan aprova a lista antes de montar.**
+4. **Planejamento:** para cada corte aprovado por ele: minutos de início e fim, objetivo, 5 versões (seção 7), headlines e a descrição das imagens de baixo de cada trecho.
+5. **Imagens:** cena de filme, personagem ou famoso que combine com a fala. Primeiro o catálogo, depois busca nova (seção 10).
 6. **Montagem:** montar cada versão no modelo visual (seção 9).
 7. **Checagem:** conferir brilho, nitidez, volume, duração, legenda dentro da tela e emendas (seção 12).
-8. **Entrega:** salvar na pasta `prontos`, com a headline e a legenda do post de cada versão (seção 13).
+8. **Entrega:** salvar na pasta `aprovados` do vídeo, com a headline e a legenda do post de cada versão (seção 13). **O Jhonathan assiste antes de publicar.**
 9. **Publicação:** a pessoa de mídia (ou o OpenBot) põe a música em alta pelo Instagram e agenda (seção 14).
 10. **Aprendizado:** registrar qual abertura, headline e imagem performaram melhor, para orientar os próximos lotes (seção 16).
 
@@ -183,11 +183,10 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 ### Ordem de busca
 
 0. **O catálogo, sempre primeiro** (Jhonathan, 27/12/2026): `catalogo.py --procurar` com a ideia da fala. Só se busca cena nova para o momento que o banco não resolve, e toda cena nova ganha ficha na hora. As aprovadas por ele aparecem antes; as recusadas somem da procura. A mesma cena não abre dois cortes do mesmo vídeo.
-1. **Pasta `imagens`:** o banco central, organizado por assunto (dinheiro, favela, famosos, empresas, luxo, móveis…). Entram aqui também as fotos que o Jhonathan ou a pessoa de mídia escolherem, inclusive de pessoas conhecidas.
-2. **OpenBot gera com IA**, a partir da descrição que a máquina faz para cada trecho (exemplo: "galpão de móveis numa rua de favela à noite, caminhão parado na porta, luz dramática").
-3. **Bancos de uso livre:** Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.
-
-4. **Google, Instagram e TikTok**, com `buscar_imagens.py`: o bot traz opções numeradas de cada imagem, e o Jhonathan escolhe (decisão dele, 26/12/2026). Foto sem licença livre só entra no corte depois que ele escolher o número. Pinterest não: ele acha que tem pouca opção.
+1. **YouTube**, com `buscar_cenas.py`: cena em vídeo, de graça e com mais qualidade. Um vídeo por vez.
+2. **TikTok**, com `buscar_cenas.py --tiktok`, quando o YouTube não abrir ou não tiver a cena. Até US$ 0,20 por corte.
+3. **Foto, só para o meio do corte**, quando nenhuma cena resolver: a pasta `imagens`, depois imagem gerada com IA, depois Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença.
+4. **Foto do Google, Instagram e TikTok**, com `buscar_imagens.py`, só quando o Jhonathan pedir opções: ele escolhe pelos números. Pinterest não.
 
 Registre em `imagens/origem.csv` o link de origem de toda foto escolhida e escreva "escolhida pelo Jhonathan" na licença quando ela não for livre.
 
@@ -237,7 +236,7 @@ Antes de entregar cada versão, a máquina confere:
 
 ## 13. Entrega
 
-- Pasta `prontos`, um vídeo por versão.
+- Pasta `aprovados` do vídeo, um arquivo por versão. Depois vai para `Prontos` no Drive.
 - Nome do arquivo: `[número do corte] - [assunto] - Versao [1 a 5].mp4`
 - Para cada versão: headline, legenda do post e sugestão de dia e rede.
 
@@ -261,7 +260,7 @@ Estimativa para um podcast de 1 hora (cerca de 20 cortes e 100 versões):
 | Etapa | Tempo de máquina | Custo |
 |---|---|---|
 | Baixar o vídeo | uns 3 min | US$ 0 com o arquivo original; cerca de US$ 2,40 pelo Apify |
-| Transcrição precisa (Apify) | uns 3 min | cerca de US$ 0,66 |
+| Transcrição precisa (Apify) | uns 3 min | US$ 0,90 |
 | Rastreio e planejamento (Claude) | uns 10 min | de 100 a 130 mil tokens |
 | Montagem | cerca de 1min20 por versão (de 2 a 2h15 para 100 versões numa máquina de 2 núcleos) | sem custo |
 
