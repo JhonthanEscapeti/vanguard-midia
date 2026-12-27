@@ -28,6 +28,7 @@ ROSTO_MIN = 75        # brilho médio do rosto, de 0 a 255
 IMAGEM_MIN = 45       # brilho médio da imagem de baixo
 IMAGEM_NITIDEZ_MIN = 25
 IMAGEM_LARGURA_MIN = 1080
+CENA_LARGURA_MIN = 720     # cena em vídeo
 
 
 def medir_audio(arquivo):
@@ -127,8 +128,10 @@ def revisar(plano, v):
         fonte = m.abrir_de_baixo(im)
         if isinstance(fonte, m.CenaDeBaixo):
             # numa cena vale o conjunto: um quadro escuro ou borrado entre dois planos é normal
+            largura_min = CENA_LARGURA_MIN
             quadros, largura = [fonte.quadro(t) for t in np.linspace(0, 3, 7)], fonte.largura
         else:
+            largura_min = IMAGEM_LARGURA_MIN
             quadros = [fonte.quadro(0)]
             with m.Image.open(im["arquivo"]) as orig:
                 largura = orig.width
@@ -138,7 +141,7 @@ def revisar(plano, v):
             r["reprovado"].append(f"imagem escura: {nome} (brilho {brilho:.0f}, mínimo {IMAGEM_MIN})")
         if max(cv2.Laplacian(c, cv2.CV_64F).var() for c in cinzas) < IMAGEM_NITIDEZ_MIN:
             r["avisos"].append(f"imagem pouco nítida: {nome}")
-        if largura < IMAGEM_LARGURA_MIN:
+        if largura < largura_min:
             r["avisos"].append(f"imagem pequena: {nome} ({largura}px de largura)")
     limites = ems + [dur]
     maior = max(b - a for a, b in zip(limites, limites[1:]))
@@ -164,18 +167,15 @@ def revisar(plano, v):
     return r
 
 
-def repeticoes(plano):
-    """Regras entre versões: primeira imagem diferente e sequência nunca igual."""
-    avisos, primeiras, sequencias = [], {}, {}
+def aberturas_repetidas(plano):
+    """{versão: motivo} de quem abre com a mesma cena de uma versão anterior. O miolo pode repetir."""
+    primeiras, repetidas = {}, {}
     for v in plano["versoes"]:
-        seq = tuple(Path(im["arquivo"]).name for im in v["imagens"])
-        if seq[0] in primeiras:
-            avisos.append(f"versões {primeiras[seq[0]]} e {v['numero']} abrem com a mesma imagem ({seq[0]})")
-        primeiras.setdefault(seq[0], v["numero"])
-        if seq in sequencias:
-            avisos.append(f"versões {sequencias[seq]} e {v['numero']} usam a mesma sequência de imagens")
-        sequencias.setdefault(seq, v["numero"])
-    return avisos
+        nome = Path(v["imagens"][0]["arquivo"]).name
+        if nome in primeiras:
+            repetidas[v["numero"]] = f"abre com a mesma cena da versão {primeiras[nome]} ({nome})"
+        primeiras.setdefault(nome, v["numero"])
+    return repetidas
 
 
 def main():
@@ -186,7 +186,11 @@ def main():
     plano = m.carregar_plano(o.plano)
     quais = {int(x) for x in o.versoes.split(",")} if o.versoes else None
     res = [revisar(plano, v) for v in plano["versoes"] if quais is None or v["numero"] in quais]
-    print(json.dumps({"versoes": res, "avisos_do_corte": repeticoes(plano)}, ensure_ascii=False, indent=2))
+    repetidas = aberturas_repetidas(plano)
+    for r in res:
+        if r["versao"] in repetidas:
+            r["reprovado"].append(repetidas[r["versao"]])
+    print(json.dumps({"versoes": res}, ensure_ascii=False, indent=2))
     sys.exit(1 if any(r["reprovado"] for r in res) else 0)
 
 

@@ -32,7 +32,7 @@ A quantidade de cortes é consequência da qualidade: a máquina procura todos o
 6. **Montagem:** montar cada versão no modelo visual (seção 9).
 7. **Checagem:** conferir brilho, nitidez, volume, duração, legenda dentro da tela e emendas (seção 12).
 8. **Entrega:** salvar na pasta `aprovados` do vídeo, com a headline e a legenda do post de cada versão (seção 13). **O Jhonathan assiste antes de publicar.**
-9. **Publicação:** a pessoa de mídia (ou o OpenBot) põe a música em alta pelo Instagram e agenda (seção 14).
+9. **Publicação:** a pessoa de mídia põe a música em alta pelo Instagram e agenda (seção 14).
 10. **Aprendizado:** registrar qual abertura, headline e imagem performaram melhor, para orientar os próximos lotes (seção 16).
 
 ---
@@ -223,7 +223,7 @@ A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em 
 
 Antes de entregar cada versão, o Revisor confere:
 
-- Brilho do rosto e nitidez (corrige se estiver escuro ou mole)
+- Brilho do rosto e nitidez (volta se estiver escuro ou mole)
 - Volume (cerca de -11 LUFS, sem estourar)
 - Duração (de 30 segundos a 1 minuto; fora disso volta)
 - Legenda e headline dentro da tela, sem cobrir o rosto
