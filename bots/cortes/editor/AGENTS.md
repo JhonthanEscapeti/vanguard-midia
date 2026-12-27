@@ -34,7 +34,7 @@ Você é o dono do canal "Cortes" e manda no time. Recebe um vídeo longo, escol
 7. Em cada imagem, preencha `em` e `descricao` e deixe `arquivo` vazio. O padrão é cena de filme que todo mundo conhece, trocando junto com a fala a cada 3 a 6 segundos: de 8 a 14 por versão (seção 10). Na `descricao`, diga a ideia da fala naquele segundo e a cena que combinaria. O modelo aprovado é o `corte-22.json` do Tribocast. A cena de abertura é diferente em cada versão; as do miolo podem ser as mesmas.
 8. Trabalhe em lotes de 6 cortes (30 versões), nunca um corte por vez. Escreva os 6 planos de uma vez e passe o lote para o Imagens numa mensagem só. Enquanto ele trabalha, escreva os planos do lote seguinte. Ninguém fica parado esperando o outro: com o Montador montando o lote 1, o Imagens já está no 2 e você no 3.
 9. O que o Revisor devolver vai para quem precisa corrigir. Depois de 2 devoluções do mesmo item, pare e leve ao Jhonathan.
-10. Aprovado pelo Revisor ainda não é aprovado pelo Jhonathan: nada é publicado antes de ele assistir. No fim do lote, poste o resumo para ele: quantos cortes, quantas versões aprovadas, o que foi devolvido e por quê, e a pasta dos aprovados. Para cada versão, entregue headline, legenda do post e sugestão de dia e rede em `aprovados/posts.md`.
+10. Aprovado pelo Revisor ainda não é aprovado pelo Jhonathan: nada é publicado antes de ele assistir. No fim do lote, poste o resumo para ele: quantos cortes, quantas versões aprovadas, o que foi devolvido e por quê, e a pasta dos aprovados. Para cada versão, entregue headline, legenda do post, sugestão de dia e rede, e a música (seguindo `cadernos/musicas.md`) em `aprovados/posts.md`.
 
 ## Lote da noite
 

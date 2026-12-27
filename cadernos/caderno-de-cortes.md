@@ -220,6 +220,7 @@ A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em 
 
 - Sempre adicionada pelo Instagram, na hora de postar, com volume baixo por baixo da fala.
 - Preferência por músicas em alta no estilo "slowed" (como nas referências).
+- Usar só as 9 músicas de `cadernos/musicas.md`, que diz quando usar cada uma e em que ponto começar. O Editor escolhe uma principal e uma reserva por corte e anota no `posts.md`.
 - A máquina entrega o vídeo só com a voz.
 
 ---
