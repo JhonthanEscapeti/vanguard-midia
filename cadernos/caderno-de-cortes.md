@@ -163,6 +163,7 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 - Fonte Bangers, tamanho 66, branca, contorno preto de 6 px.
 - Logo acima da faixa da headline (cerca de 300 px acima do fim do vídeo).
 - Sem pontuação.
+- O nome dele é sempre **Jhonathan**. Palavrão sai escrito por extenso, como foi falado (Jhonathan, 27/12/2026).
 
 ### Tratamento de imagem
 
@@ -171,6 +172,7 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 
 ### Áudio
 
+- **Sem respiro:** nenhuma pausa da fala passa de 0,15 s, sem comer palavra (Jhonathan, 27/12/2026).
 - Volume alto e uniforme: compressão leve e normalização em cerca de -11 LUFS.
 - Sem música: a música entra pelo Instagram na hora de postar.
 
@@ -276,7 +278,6 @@ Num computador mais forte, ou montando várias versões ao mesmo tempo, a montag
 ## 17. Pendências
 
 - Onde a máquina roda sozinha: servidor alugado ou OpenBot.
-- Tirar um pouco do respiro (ideia do Jhonathan, 26/12/2026, a decidir): encurtar pausas longas no meio da fala, sem comer palavra. Mostrar um corte com e sem.
 - Organizar a pasta `imagens` por assunto e começar a alimentar.
 - Montar no OpenBot a geração de imagens por descrição.
 - Confirmar a velocidade (1.25x) depois de alguns cortes publicados.

@@ -4,7 +4,7 @@ Rode sempre com o Python da instalação: `~/OpenBot/Shared/vanguard-midia/.venv
 
 | Programa | Para quê |
 |---|---|
-| `transcrever.py LINK PASTA_DO_VIDEO` | Transcrição pela Apify (US$ 0,36 por hora). Com `--exata` (US$ 0,90 por hora), mede o tempo de cada palavra e diz quem falou. Compara os tempos com o som do vídeo e desconta o atraso fixo, se houver. `--alinhar PASTA` faz só essa correção, sem gastar |
+| `transcrever.py LINK PASTA_DO_VIDEO` | Transcrição pela Apify (US$ 0,36 por hora). Com `--exata` (US$ 0,90 por hora), mede o tempo de cada palavra e diz quem falou. Compara os tempos com o som do vídeo e desconta o atraso fixo, se houver. `--alinhar PASTA` faz só essa correção, sem gastar. `--juntar BARATA.json PASTA` usa o texto da barata, que escreve melhor, com os tempos da exata |
 | `buscar_imagens.py BUSCAS.json PASTA_DE_OPCOES [--teto 1.00]` | Traz opções do Google, Instagram e TikTok, pela Apify, numeradas para o Jhonathan escolher |
 | `buscar_cenas.py --procurar TEXTO`, `--folha LINK PASTA`, `--baixar LINK --trecho 1:02-1:10 ARQUIVO.mp4` | Acha cenas no YouTube, mostra os quadros com o tempo e baixa só os segundos escolhidos, sem som. De graça |
 | `guardar_imagens.py --opcoes PASTA_DE_OPCOES --drive PASTA_DO_DRIVE` | Guarda todas as opções no banco e copia o banco para o Drive |
@@ -57,7 +57,7 @@ Antes da primeira vez, o Jhonathan roda `baixar.py --login` no Terminal. Ele lê
 - `trechos`: o miolo, na ordem em que toca. `abertura` toca antes do miolo.
 - `correcoes`: palavra que a transcrição errou e como ela deve sair na legenda.
 - `trechos` dentro de uma versão troca o miolo só dela.
-- `respiro`: opcional, em segundos. Encurta para esse tamanho cada pausa maior que ele (0.15 tira uns 10% do corte). Sem o campo, nada muda. As imagens acompanham sozinhas: `em` continua contado no corte com as pausas.
+- `respiro`: maior pausa que sobra na fala, em segundos. Sem o campo, vale 0.15, que tira uns 10% do corte. `0` deixa as pausas como na gravação. As imagens acompanham sozinhas: `em` continua contado no corte com as pausas.
 - `headline`: sempre 2 linhas. O que está entre `*asteriscos*` sai em amarelo. A ☠️ entra sozinha.
 - `em`: segundo do **corte pronto** (já acelerado) em que a imagem entra. A primeira é sempre 0.
 - `arquivo` também pode ser uma cena em vídeo (`cenas/coringa-queima-dinheiro.mp4`). Ela toca sem som e recomeça se acabar. `inicio` diz o segundo da cena em que ela começa, e `foco` (0 a 1) escolhe o lado, quando o corte automático no rosto errar. As tarjas pretas saem sozinhas.

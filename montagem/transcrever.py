@@ -4,6 +4,7 @@
   python transcrever.py LINK_DO_YOUTUBE pasta/do/video [--exata] [--teto 1.00]
   python transcrever.py --converter resultado-da-apify.json pasta/do/video
   python transcrever.py --alinhar pasta/do/video     acerta uma transcrição já gravada
+  python transcrever.py --juntar transcricao-barata.json pasta/do/video
 
 Grava transcricao.json (usado na montagem) e transcricao.txt (para ler).
 A chave fica em APIFY_TOKEN, no arquivo .env da raiz deste repositório.
@@ -15,14 +16,20 @@ Com --exata (US$ 0,90 por hora): tempo medido de cada palavra e quem falou o qu�
 O modo --exata pode marcar todas as palavras com um atraso fixo. Por isso, depois
 de transcrever, o programa compara os tempos com o som de original/original.mp4 e
 desconta o atraso. Baixe o vídeo antes de transcrever.
+
+O modo barato escreve melhor (gíria, palavrão, nome de marca) e o --exata acerta
+mais o tempo. O --juntar usa o texto do barato com os tempos do exato. A versão
+de antes fica em transcricao-exata.json e transcricao-exata.txt.
 """
 import argparse
+import difflib
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -158,6 +165,76 @@ def realinhar(pasta):
     print(json.dumps({"alinhamento": relato}, ensure_ascii=False))
 
 
+def chave_da_palavra(p):
+    p = unicodedata.normalize("NFD", p.lower())
+    return "".join(c for c in p if c.isalnum())
+
+
+def repartir(palavras, ini, fim):
+    """Divide o tempo entre as palavras, pelo tamanho de cada uma."""
+    pesos = [len(p) + 2 for p in palavras]
+    saida, t = [], ini
+    for p, peso in zip(palavras, pesos):
+        d = (fim - ini) * peso / sum(pesos)
+        saida.append({"ini": round(t, 3), "fim": round(t + d, 3), "palavra": p})
+        t += d
+    return saida
+
+
+def juntar(texto, tempo):
+    """Palavras de `texto` com os tempos de `tempo`. Devolve também as trocas feitas."""
+    a, b = [chave_da_palavra(p["palavra"]) for p in texto], [chave_da_palavra(p["palavra"]) for p in tempo]
+    saida, trocas = [], []
+    for tipo, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tipo == "equal":
+            saida += [{**tempo[j], "palavra": texto[i]["palavra"]} for i, j in zip(range(i1, i2), range(j1, j2))]
+            continue
+        novas, velhas = [p["palavra"] for p in texto[i1:i2]], tempo[j1:j2]
+        # o barato às vezes pula palavra, e o exato é quem acerta o nome dele
+        if not novas or any(c in ("jonathan", "jhonathan") for c in b[j1:j2]):
+            saida += velhas
+            continue
+        falante = {k: v for k, v in (velhas or saida[-1:] or tempo[j2: j2 + 1])[0].items() if k == "falante"} if tempo else {}
+        ini = velhas[0]["ini"] if velhas else (saida[-1]["fim"] if saida else 0.0)
+        fim = velhas[-1]["fim"] if velhas else (tempo[j2]["ini"] if j2 < len(tempo) else texto[i2 - 1]["fim"])
+        if fim - ini < 0.1 * len(novas) and saida:      # sem espaço: divide também o tempo da palavra de antes
+            antes = saida.pop()
+            novas, ini = [antes["palavra"], *novas], antes["ini"]
+            fim = max(fim, antes["fim"])
+        saida += [{**p, **falante} for p in repartir(novas, ini, fim)]
+        trocas.append((round(ini, 1), " ".join(p["palavra"] for p in velhas), " ".join(novas)))
+    return saida, trocas
+
+
+def juntar_textos(barata, pasta):
+    arq, txt = pasta / "transcricao.json", pasta / "transcricao.txt"
+    dados, outra = json.loads(arq.read_text(encoding="utf-8")), json.loads(barata.read_text(encoding="utf-8"))
+    if dados["tempo_das_palavras"] != "medido" or dados.get("texto") == "juntado":
+        sys.exit("ERRO: a pasta precisa ter uma transcrição --exata ainda não juntada")
+    if dados.get("fonte") != outra.get("fonte"):
+        sys.exit("ERRO: as duas transcrições são de vídeos diferentes")
+    guardada = pasta / "transcricao-exata.json"
+    if guardada.exists():
+        sys.exit(f"ERRO: já existe {guardada}")
+    palavras, trocas = juntar(outra["palavras"], dados["palavras"])
+    guardada.write_bytes(arq.read_bytes())
+    (pasta / "transcricao-exata.txt").write_bytes(txt.read_bytes())
+    linhas, atual = [], []
+    for k, p in enumerate(palavras):
+        atual.append(p)
+        prox = palavras[k + 1] if k + 1 < len(palavras) else None
+        if (not prox or prox["ini"] - p["fim"] > 0.8 or prox.get("falante") != p.get("falante")
+                or len(atual) > 40 or (len(atual) > 12 and p["palavra"][-1:] in ".?!")):
+            t, quem = atual[0]["ini"], atual[0].get("falante")
+            linhas.append(f"[{t:8.2f} | {int(t // 60):02d}:{int(t % 60):02d}]" + (f" {quem}:" if quem is not None else "")
+                          + " " + " ".join(q["palavra"] for q in atual))
+            atual = []
+    dados.update(palavras=palavras, texto="juntado")
+    arq.write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+    txt.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    print(json.dumps({"ok": True, "palavras": len(palavras), "trechos_trocados": len(trocas)}, ensure_ascii=False))
+
+
 def gravar(item, pasta):
     pasta.mkdir(parents=True, exist_ok=True)
     dados, linhas = converter(item)
@@ -173,12 +250,15 @@ def main():
     ap.add_argument("link", nargs="?")
     ap.add_argument("pasta", type=Path, nargs="?")
     ap.add_argument("--alinhar", type=Path, metavar="PASTA", help="acerta o atraso de uma transcrição já gravada")
+    ap.add_argument("--juntar", type=Path, metavar="JSON", help="usa o texto desta transcrição barata com os tempos da exata")
     ap.add_argument("--converter", type=Path, help="usa um resultado da Apify já baixado")
     ap.add_argument("--exata", action="store_true", help="tempo medido por palavra e quem falou (custa mais)")
     ap.add_argument("--teto", type=float, default=1.0, help="gasto máximo em dólares")
     o = ap.parse_args()
     if o.alinhar:
         return realinhar(o.alinhar)
+    if o.juntar:
+        return juntar_textos(o.juntar, o.pasta or Path(o.link or "."))
     if o.converter and not o.pasta:       # com um argumento só, ele é a pasta
         o.link, o.pasta = None, Path(o.link or ".")
     if o.converter:

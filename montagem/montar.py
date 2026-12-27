@@ -39,6 +39,8 @@ DUPLA_Y, DUPLA_H = 160, 745        # janela do plano com duas pessoas
 VERMELHO, AMARELO, BRANCO = (240, 18, 18), (255, 236, 0), (255, 255, 255)
 LUFS = -11
 MARGEM_TEXTO = 40
+RESPIRO = 0.15                     # maior pausa que sobra na fala, em segundos
+NOMES = {"Jonathan": "Jhonathan", "Jonatan": "Jhonathan", "Jhonatan": "Jhonathan"}   # valem em todo corte
 
 # Curva de luz: clareia o rosto e mantém o preto do fundo.
 CURVA = np.interp(
@@ -95,7 +97,7 @@ def nome_da_versao(plano, v):
 
 def carregar_palavras(caminho, correcoes=None):
     dados = json.loads(Path(caminho).read_text(encoding="utf-8"))
-    trocas = {limpar_palavra(k): v for k, v in (correcoes or {}).items()}
+    trocas = {limpar_palavra(k): v for k, v in {**NOMES, **(correcoes or {})}.items()}
     return [(p["ini"], p["fim"], trocas.get(limpar_palavra(p["palavra"]), p["palavra"])) for p in dados["palavras"]]
 
 
@@ -591,8 +593,8 @@ def montar_versao(plano, v, previa=False):
     trechos = [(encaixar_no_silencio(plano["video"], a, medidas), encaixar_no_silencio(plano["video"], b, medidas))
                for a, b in pedidos]
     planos, info = planejar_planos(plano["video"], trechos)
-    respiro = v.get("respiro", plano.get("respiro"))
-    if respiro is not None:
+    respiro = v.get("respiro", plano.get("respiro", RESPIRO))
+    if respiro:
         inteiros = trechos
         trechos, pedidos = tirar_respiro(plano["video"], trechos, pedidos, float(respiro))
         v = {**v, "imagens": [{**im, "em": adiantar(im.get("em", 0), inteiros, trechos, vel)} for im in v["imagens"]]}
