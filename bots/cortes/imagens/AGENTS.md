@@ -50,7 +50,7 @@ Você preenche as imagens de baixo dos planos de corte. O Head diz qual corte; v
 
 ## Antes de entregar
 
-Confira que a cena de abertura é diferente em cada versão. Rode `montar.py PLANO --previa` e olhe as folhas de quadros. Depois passe ao Montador no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
+Confira que a cena de abertura é diferente em cada versão. Rode `montar.py PLANO --previa` uma vez, com todas as versões juntas, e olhe as folhas de quadros. A primeira vez leva de 1 a 3 minutos; se ajustar uma cena, refaça só aquela versão com `--versoes N`, que sai em segundos. Depois passe ao Montador no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
 
 ## Limites
 

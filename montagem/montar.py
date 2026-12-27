@@ -11,6 +11,7 @@ seção 9 de cadernos/caderno-de-cortes.md: se mudar lá, muda aqui.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -40,6 +41,8 @@ VERMELHO, AMARELO, BRANCO = (240, 18, 18), (255, 236, 0), (255, 255, 255)
 LUFS = -11
 MARGEM_TEXTO = 40
 RESPIRO = 0.15                     # maior pausa que sobra na fala, em segundos
+ANALISE = ".analise"                # dentro da pasta de saída; pode apagar, ele refaz
+PASSO = 12                         # a análise procura rosto a cada 12 quadros
 NOMES = {"Jonathan": "Jhonathan", "Jonatan": "Jhonathan", "Jhonatan": "Jhonathan"}   # valem em todo corte
 
 # Curva de luz: clareia o rosto e mantém o preto do fundo.
@@ -322,35 +325,117 @@ def ir_para(cap, fps, t):
     cap.set(cv2.CAP_PROP_POS_FRAMES, max(int(round(t * fps)), 0))
 
 
-def planejar_planos(video, trechos):
-    """Divide cada trecho nas trocas de câmera e decide o enquadramento de cada plano."""
+def abrir_analise(video, pasta):
+    """O que já se sabe do vídeo: {"info", "dif": {quadro: mudança}, "rostos": {quadro: rostos}}."""
+    st = Path(video).stat()
+    selo = [st.st_size, int(st.st_mtime)]
+    arquivo = Path(pasta) / "analise.json"
+    try:
+        dados = json.loads(arquivo.read_text(encoding="utf-8"))
+        if dados["selo"] == selo:
+            for k in ("dif", "rostos"):
+                dados[k] = {int(q): v for q, v in dados[k].items()}
+            return dados
+    except (OSError, ValueError, KeyError):
+        pass
+    return {"selo": selo, "info": None, "dif": {}, "rostos": {}}
+
+
+def analisar(video, trechos, pasta):
+    """Lê uma vez só os trechos que as versões usam e guarda o resultado em `pasta`.
+
+    As 5 versões repetem quase os mesmos trechos, e abrir o 4K inteiro é o que
+    mais demora. Fica guardada também uma cópia pequena de um quadro a cada
+    PASSO, e é dela que sai a prévia.
+    """
+    pasta = Path(pasta)
+    pasta.mkdir(parents=True, exist_ok=True)
+    dados = abrir_analise(video, pasta)
     cap = cv2.VideoCapture(video)
     fps = cap.get(cv2.CAP_PROP_FPS)
     vw, vh = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    det = Rostos(vw, vh)
-    planos = []
-    for a, b in trechos:
-        ir_para(cap, fps, a)
-        ant, atual = None, None
-        for i in range(int((b - a) * fps)):
+    dados["info"] = [vw, vh, fps]
+    inicios = {int(round(a * fps)) for a, _ in trechos} - dados["rostos"].keys()
+    faltam = sorted({q for a, b in trechos for q in range(int(round(a * fps)), int(round(b * fps)) + 1)}
+                    - dados["dif"].keys() | inicios)
+    blocos = []
+    for q in faltam:
+        if blocos and q - blocos[-1][1] <= PASSO:       # buraco pequeno: lê junto
+            blocos[-1][1] = q
+        else:
+            blocos.append([q, q])
+    det = Rostos(vw, vh) if blocos else None
+    for ini, fim in blocos:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(ini - 1, 0))      # um antes, para medir a mudança do primeiro
+        ant, dif_ant = None, 0.0
+        for n in range(max(ini - 1, 0), fim + 1):
             ok, q = cap.read()
             if not ok:
                 break
-            t = a + i / fps
             mini = cv2.cvtColor(cv2.resize(q, (64, 36)), cv2.COLOR_BGR2GRAY).astype(np.int16)
             dif = 0.0 if ant is None else float(np.abs(mini - ant).mean())
-            # troca de câmera é um pico isolado; movimento na cena sobe aos poucos
-            if ant is None or (dif > 10 and dif > 3 * dif_ant):
-                atual = {"ini": t, "fim": b, "rostos": []}
-                if ant is not None:
-                    planos[-1]["fim"] = t
-                planos.append(atual)
-                n = 0
+            troca = trocou_de_camera(dif, dif_ant)
             ant, dif_ant = mini, dif
-            if n % 12 == 0:
-                atual["rostos"].append(det.achar(q))
-            n += 1
+            if n < ini:
+                continue
+            dados["dif"][n] = round(dif, 3)
+            if n % PASSO == 0 or n in inicios or troca:
+                dados["rostos"][n] = det.achar(q)
+                cv2.imwrite(str(pasta / f"{n}.jpg"), cv2.resize(q, (vw * 720 // vh, 720), interpolation=cv2.INTER_AREA))
     cap.release()
+    if blocos:
+        tmp = pasta / f"analise.{os.getpid()}.tmp"
+        tmp.write_text(json.dumps(dados), encoding="utf-8")
+        tmp.replace(pasta / "analise.json")
+    return dados
+
+
+def analisar_cenas(versoes, pasta):
+    """Põe em cada cena do plano a `medida` dela. As versões repetem quase todas as cenas."""
+    arquivo = Path(pasta) / "cenas.json"
+    try:
+        sabidas = json.loads(arquivo.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        sabidas = {}
+    antes = len(sabidas)
+    for v in versoes:
+        for im in filter(eh_cena, v["imagens"]):
+            st = Path(im["arquivo"]).stat()
+            chave = f"{im['arquivo']}|{st.st_size}|{int(st.st_mtime)}|{im.get('inicio', 0)}|{im.get('foco')}"
+            if chave not in sabidas:
+                c = CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"))
+                sabidas[chave] = [c.fps, c.largura, c.m.tolist()]
+            im["medida"] = sabidas[chave]
+    if len(sabidas) > antes:
+        tmp = Path(pasta) / f"cenas.{os.getpid()}.tmp"
+        tmp.write_text(json.dumps(sabidas), encoding="utf-8")
+        tmp.replace(arquivo)
+
+
+def trocou_de_camera(dif, dif_ant):
+    # troca de câmera é um pico isolado; movimento na cena sobe aos poucos
+    return dif > 10 and dif > 3 * dif_ant
+
+
+def planejar_planos(dados, trechos):
+    """Divide cada trecho nas trocas de câmera e decide o enquadramento de cada plano."""
+    vw, vh, fps = dados["info"]
+    planos = []
+    for a, b in trechos:
+        primeiro = int(round(a * fps))
+        dif_ant = 0.0
+        for i in range(int((b - a) * fps)):
+            n, t = primeiro + i, a + i / fps
+            if n not in dados["dif"]:       # o vídeo acabou
+                break
+            dif = dados["dif"][n] if i else 0.0
+            if i == 0 or trocou_de_camera(dif, dif_ant):
+                if i:
+                    planos[-1]["fim"] = t
+                planos.append({"ini": t, "fim": b, "rostos": []})
+            dif_ant = dif
+            if n in dados["rostos"]:
+                planos[-1]["rostos"].append(dados["rostos"][n])
 
     anterior = None
     for p in planos:
@@ -371,7 +456,7 @@ def planejar_planos(video, trechos):
         else:
             p.update(modo="solo", cx=vw / 2, cy=vh * 0.4)
         anterior = p
-    return planos, (vw, vh, fps)
+    return planos
 
 
 def tratar(img):
@@ -427,16 +512,24 @@ class CenaDeBaixo:
     e o corte fica centralizado no rosto, quando há um. `foco` (0 a 1) manda no lugar dele.
     """
 
-    def __init__(self, arquivo, inicio=0.0, foco=None):
+    def __init__(self, arquivo, inicio=0.0, foco=None, medida=None):
         self.arquivo, self.inicio = arquivo, float(inicio)
+        self.alt = H - (TOPO_H - FADE)
+        self.fps, self.largura, m = medida or self.medir(foco)
+        self.m = np.float32(m)
+        self.cap, self.lido, self.atual, self.volta = None, -1, None, 0
+
+    def medir(self, foco):
+        """[qps, largura útil, enquadramento]. Demora 1 s, e por isso `analisar_cenas` guarda."""
+        arquivo = self.arquivo
         cap = cv2.VideoCapture(arquivo)
-        self.fps = cap.get(cv2.CAP_PROP_FPS) or 30
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30
         total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        primeiro = int(self.inicio * self.fps)
-        if total - primeiro < self.fps:
+        primeiro = int(self.inicio * fps)
+        if total - primeiro < fps:
             raise ErroDePlano(f"a cena tem menos de 1 segundo a partir do início pedido: {arquivo}")
         amostras = []
-        for i in np.linspace(primeiro, min(total - 1, primeiro + int(6 * self.fps)), 9).astype(int):
+        for i in np.linspace(primeiro, min(total - 1, primeiro + int(6 * fps)), 9).astype(int):
             cap.set(cv2.CAP_PROP_POS_FRAMES, int(i))
             ok, q = cap.read()
             if ok:
@@ -454,8 +547,6 @@ class CenaDeBaixo:
             # a compressão mancha a borda da tarja: entra 4 px onde havia uma
             y0, y1 = y0 + 4 * (y0 > 0), y1 - 4 * (y1 < alt)
             x0, x1 = x0 + 4 * (x0 > 0), x1 - 4 * (x1 < larg)
-        self.largura = int(x1 - x0)
-        self.alt = H - (TOPO_H - FADE)
         esc = max(W / (x1 - x0), self.alt / (y1 - y0))
         if foco is None:
             det = Rostos(larg, alt)
@@ -465,8 +556,7 @@ class CenaDeBaixo:
             centro = x0 + float(foco) * (x1 - x0)
         vx = float(np.clip(centro - W / esc / 2, x0, x1 - W / esc))
         vy = (y0 + y1) / 2 - self.alt / esc / 2
-        self.m = np.float32([[esc, 0, -vx * esc], [0, esc, -vy * esc]])
-        self.cap, self.lido, self.atual, self.volta = None, -1, None, 0
+        return [float(fps), int(x1 - x0), [[float(esc), 0, float(-vx * esc)], [0, float(esc), float(-vy * esc)]]]
 
     def quadro(self, t):
         alvo = int((self.inicio + max(t, 0)) * self.fps) - self.volta
@@ -498,9 +588,13 @@ class FotoDeBaixo:
         return self.img
 
 
+def eh_cena(im):
+    return Path(im["arquivo"]).suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")
+
+
 def abrir_de_baixo(im):
-    if Path(im["arquivo"]).suffix.lower() in (".mp4", ".mov", ".webm", ".mkv"):
-        return CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"))
+    if eh_cena(im):
+        return CenaDeBaixo(im["arquivo"], im.get("inicio", 0), im.get("foco"), im.get("medida"))
     return FotoDeBaixo(im["arquivo"])
 
 
@@ -580,6 +674,27 @@ def quadros(video, trechos, vel, planos, fps):
     cap.release()
 
 
+def quadros_da_previa(dados, pasta, trechos, vel, planos, quantos=12):
+    """Como `quadros`, mas só `quantos` deles, tirados da cópia pequena e não do 4K."""
+    vw, vh, fps = dados["info"]
+    guardados = np.array(sorted(dados["rostos"]))
+    dur = sum(b - a for a, b in trechos) / vel
+    for t_corte in np.linspace(0.3, dur - 0.5, quantos):
+        base = 0.0
+        for a, b in trechos:
+            if t_corte < base + (b - a) / vel:
+                break
+            base += (b - a) / vel
+        t = min(a + (t_corte - base) * vel, b)
+        p = next((p for p in planos if p["ini"] - 0.02 <= t < p["fim"]), None) or min(planos, key=lambda p: abs(p["ini"] - t))
+        # o quadro guardado mais perto, sem sair do mesmo plano de câmera
+        servem = guardados[(guardados >= p["ini"] * fps - 0.5) & (guardados < p["fim"] * fps - 0.5)]
+        servem = servem if len(servem) else guardados
+        n = int(servem[np.argmin(np.abs(servem - t * fps))])
+        q = cv2.imread(str(Path(pasta) / f"{n}.jpg"))
+        yield cv2.resize(q, (vw, vh)), p, t, float(t_corte)
+
+
 def tempos_da_versao(plano, v, vel):
     """Encaixa os trechos no silêncio, tira o respiro e acerta o `em` das imagens.
 
@@ -603,11 +718,11 @@ def tempos_da_versao(plano, v, vel):
     return palavras, inteiros, trechos, pedidos, v
 
 
-def montar_versao(plano, v, previa=False):
+def montar_versao(plano, v, dados, tempos, previa=False):
     t0 = time.time()
     vel = float(plano.get("velocidade", 1.25))
-    palavras, inteiros, trechos, pedidos, v = tempos_da_versao(plano, v, vel)
-    planos, info = planejar_planos(plano["video"], inteiros)
+    palavras, inteiros, trechos, pedidos, v = tempos
+    planos, info = planejar_planos(dados, inteiros), dados["info"]
     legs = legendas(palavras, trechos, vel, pedidos)
     comp = Compositor(v, legs, info)
     dur = sum(b - a for a, b in trechos) / vel
@@ -616,11 +731,9 @@ def montar_versao(plano, v, previa=False):
     nome = nome_da_versao(plano, v)
 
     if previa:
-        marcas = {int(x * FPS) for x in np.linspace(0.3, dur - 0.5, 12)}
         folha = [cv2.resize(comp.quadro(*x), (270, 480), interpolation=cv2.INTER_AREA)
-                 for i, x in enumerate(quadros(plano["video"], trechos, vel, planos, info[2])) if i in marcas]
+                 for x in quadros_da_previa(dados, saida / ANALISE, trechos, vel, planos)]
         destino = saida / f"{nome} - previa.jpg"
-        folha += [np.zeros_like(folha[0])] * (12 - len(folha))
         ok, buf = cv2.imencode(".jpg", np.vstack([np.hstack(folha[:6]), np.hstack(folha[6:])]))
         destino.write_bytes(buf.tobytes())
         return {"arquivo": str(destino), "duracao": round(dur, 1), "segundos_de_maquina": round(time.time() - t0, 1)}
@@ -666,9 +779,21 @@ def main():
     fila = [v for v in plano["versoes"] if quais is None or v["numero"] in quais]
     if not fila:
         sys.exit("ERRO: nenhuma versão do plano bate com --versoes")
+    t0 = time.time()
+    vel = float(plano.get("velocidade", 1.25))
     falhas = 0
+    tempos = []
+    for v in fila:
+        try:
+            tempos.append((v, tempos_da_versao(plano, v, vel)))
+        except Exception as e:
+            falhas += 1
+            print(json.dumps({"versao": v["numero"], "ok": False, "erro": str(e)}, ensure_ascii=False), flush=True)
+    dados = analisar(plano["video"], [x for _, t in tempos for x in t[1]], Path(plano["saida"]) / ANALISE)
+    analisar_cenas([t[-1] for _, t in tempos], Path(plano["saida"]) / ANALISE)
+    print(json.dumps({"analise": "ok", "segundos_de_maquina": round(time.time() - t0, 1)}), flush=True)
     with ProcessPoolExecutor(max(o.paralelo, 1)) as ex:
-        tarefas = [(v, ex.submit(montar_versao, plano, v, o.previa)) for v in fila]
+        tarefas = [(v, ex.submit(montar_versao, plano, v, dados, t, o.previa)) for v, t in tempos]
         for v, tarefa in tarefas:
             try:
                 print(json.dumps({"versao": v["numero"], "ok": True, **tarefa.result()}, ensure_ascii=False), flush=True)

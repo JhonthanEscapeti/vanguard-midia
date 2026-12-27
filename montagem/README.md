@@ -9,7 +9,7 @@ Rode sempre com o Python da instalação: `~/OpenBot/Shared/vanguard-midia/.venv
 | `buscar_cenas.py --procurar TEXTO`, `--folha LINK PASTA`, `--baixar LINK --trecho 1:02-1:10 ARQUIVO.mp4` | Acha cenas no YouTube, mostra os quadros com o tempo e baixa só os segundos escolhidos, sem som. De graça. Com `--tiktok` e `--recortar`, faz o mesmo no TikTok, por centavos |
 | `catalogo.py --procurar "assalto arma"`, `--guardar FICHAS.json`, `--faltam`, `--nota aprovada ARQUIVO` | Acha uma cena que já está no banco antes de buscar outra. Anota sozinho em quais cortes cada uma entrou e gera o `catalogo.md` |
 | `guardar_imagens.py --opcoes PASTA_DE_OPCOES --drive PASTA_DO_DRIVE` | Guarda todas as opções no banco e copia o banco para o Drive |
-| `montar.py PLANO [--previa] [--versoes 1,3] [--paralelo 2]` | Monta as versões em `versoes/` |
+| `montar.py PLANO [--previa] [--versoes 1,3] [--paralelo 2]` | Monta as versões em `versoes/`. O vídeo é analisado uma vez só, e o resultado fica em `versoes/.analise/` para a prévia e para as outras versões |
 | `revisar.py PLANO` | Mede volume, brilho, duração e formato, e gera a folha de quadros |
 | `arquivar.py PASTA_DO_VIDEO PASTA_DO_DRIVE [--apagar]` | Copia para o Drive, confere e só então libera o Mac |
 
