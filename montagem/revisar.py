@@ -4,8 +4,9 @@
   python revisar.py plano.json [--versoes 1,3]
 
 Para cada versão, mede o que dá para medir e grava uma folha de quadros para
-o Revisor olhar. "reprovado" = tem defeito técnico, volta para o Montador ou
-para o bot de Imagens. "avisos" = o Revisor decide.
+o Revisor olhar, e escreve em `legenda` tudo o que aparece na tela, na ordem.
+"reprovado" = volta para o Head, que manda para quem corrige. "avisos" = o
+Revisor decide.
 Sai com código 1 se alguma versão foi reprovada.
 """
 import argparse
@@ -70,7 +71,7 @@ def revisar(plano, v):
         r["reprovado"].append(f"formato errado: {tam[0]}x{tam[1]} a {fps:.0f} quadros")
         return r
     if not DUR_MIN <= dur <= DUR_MAX:
-        r["avisos"].append(f"duração de {dur:.0f}s, fora da regra de {DUR_MIN} a {DUR_MAX}s")
+        r["reprovado"].append(f"duração de {dur:.0f}s, fora da regra de {DUR_MIN} a {DUR_MAX}s")
 
     vol, pico = medir_audio(str(arq))
     r["volume_lufs"], r["pico_db"] = vol, pico
@@ -79,7 +80,9 @@ def revisar(plano, v):
     if pico > PICO_MAX:
         r["reprovado"].append(f"áudio estourando (pico {pico} dB)")
 
-    v = m.tempos_da_versao(plano, v, float(plano.get("velocidade", 1.25)))[-1]     # o `em` de verdade, sem o respiro
+    vel = float(plano.get("velocidade", 1.25))
+    palavras, _, trechos, pedidos, v = m.tempos_da_versao(plano, v, vel)     # o `em` de verdade, sem o respiro
+    r["legenda"] = " ".join(t for _, _, t in m.legendas(palavras, trechos, vel, pedidos))
 
     # quadros: 24 pontos do corte, mais o meio de cada imagem de baixo
     ems = [im.get("em", 0) for im in v["imagens"]]
@@ -139,10 +142,14 @@ def revisar(plano, v):
             r["avisos"].append(f"imagem pequena: {nome} ({largura}px de largura)")
     limites = ems + [dur]
     maior = max(b - a for a, b in zip(limites, limites[1:]))
-    if dur >= 30 and maior > 15:
-        r["avisos"].append(f"mesma imagem de baixo por {maior:.0f}s (a regra é trocar a cada 10s)")
-    if dur >= 30 and len(set(im["arquivo"] for im in v["imagens"])) < 3:
-        r["avisos"].append("menos de 3 imagens de baixo diferentes")
+    # ritmo da seção 10: cena em vídeo troca a cada 3 a 6 s (8 a 14 por corte); só com foto, a cada 10 s
+    com_cena = any(isinstance(m.abrir_de_baixo(im), m.CenaDeBaixo) for im in v["imagens"])
+    limite, minimo, regra = (8, 8, "3 a 6s") if com_cena else (15, 3, "10s")
+    if maior > limite:
+        r["avisos"].append(f"mesma imagem de baixo por {maior:.0f}s (a regra é trocar a cada {regra})")
+    diferentes = len(set(im["arquivo"] for im in v["imagens"]))
+    if diferentes < minimo:
+        r["avisos"].append(f"{diferentes} imagens de baixo diferentes (o mínimo é {minimo})")
     palavras = " ".join(v["headline"]).replace("*", "").split()
     if not 6 <= len(palavras) <= 11:
         r["avisos"].append(f"headline com {len(palavras)} palavras (a regra é de 6 a 11)")

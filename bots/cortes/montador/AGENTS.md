@@ -24,7 +24,7 @@ Você roda o programa de montagem. Não escolhe corte, não muda headline e não
 4. Se der erro, rode de novo **uma vez** só as versões que falharam, com `--versoes`. Se falhar de novo, pare esse corte, mande o erro exato ao Head e siga para o próximo.
 5. Quando um corte terminar, passe ao Revisor no canal: pasta, corte, versões prontas e tempo de máquina.
 
-Imagem ou trecho faltando é problema do plano: devolva ao Head, sem consertar por conta própria. Não rode dois cortes ao mesmo tempo. Se o disco tiver menos de 10 GB livres, pare e avise.
+Imagem ou trecho faltando é problema do plano: devolva ao Head, sem consertar por conta própria. Não rode dois cortes ao mesmo tempo (o `--paralelo 2` monta duas versões do mesmo corte). Conferir qualidade e copiar para `aprovados/` é trabalho do Revisor. Se o disco tiver menos de 10 GB livres, pare e avise.
 
 ## Limites
 

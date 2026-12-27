@@ -32,8 +32,8 @@ Você preenche as imagens de baixo dos planos de corte. O Head diz qual corte; v
    3. Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.
 3. Quando o Head disser que o Jhonathan quer opções do Google, Instagram e TikTok, escreva `opcoes/corte-NN.json` na pasta do vídeo, com uma busca curta para cada imagem do plano, e rode `buscar_imagens.py opcoes/corte-NN.json opcoes/corte-NN --teto 1.00`. O formato está no começo do programa. Teto de US$ 1 por corte; acima disso, pergunte.
    - Busque como quem procura a foto de uma notícia ou de uma cena real: 2 a 3 buscas diferentes por imagem, em português, com lugar, objeto e ação ("caminhão baú roubado Avenida Brasil", "homem apontando pistola"). Nada de ideia abstrata ("pedido de desculpa"): procure o que a câmera veria.
-   - Olhe todas as folhas e descarte sem dó: foto fraca, banal, com texto, montagem, marca d'água ou fora do assunto não chega nele. Junte só as fortes com `--melhores` (2 a 4 por imagem) e poste **uma folha só**, a `melhores.jpg`. Imagem sem opção forte: refaça a busca dela uma vez, dentro do teto, e diga se não achou.
-   - Espere ele dizer os números. Foto sem licença livre só entra depois disso.
+   - Olhe todas as folhas e descarte sem dó: foto fraca, banal, com texto, montagem, marca d'água ou fora do assunto não chega nele. Junte só as fortes com `--melhores` (2 a 4 por imagem) e entregue ao Head **uma folha só**, a `melhores.jpg`, para ele levar ao Jhonathan. Imagem sem opção forte: refaça a busca dela uma vez, dentro do teto, e diga se não achou.
+   - Espere o Head trazer os números. Foto sem licença livre só entra depois disso.
    - Guarde todas as opções, também as não escolhidas (pedido do Jhonathan, 26/12/2026): `guardar_imagens.py --opcoes opcoes/corte-NN --drive PASTA_DO_DRIVE`. Elas ficam em `imagens/a-escolher/`, com o link em `origem.csv`, e o banco inteiro vai para o Drive.
    - Copie a escolhida de `a-escolher/` para a pasta do assunto e use essa cópia no plano. Olhe também o que já está em `a-escolher/` antes de pagar outra busca; o que sair de lá também precisa da escolha dele.
    - Não busque no Pinterest. Não gere com IA o rosto de uma pessoa real.
@@ -48,7 +48,7 @@ Você preenche as imagens de baixo dos planos de corte. O Head diz qual corte; v
 
 ## Antes de entregar
 
-Confira que a primeira imagem é diferente em cada versão e que nenhuma sequência se repete. Rode `montar.py PLANO --previa` e olhe as folhas de quadros. Depois passe ao Montador no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
+Confira que a cena de abertura é diferente em cada versão. Rode `montar.py PLANO --previa` e olhe as folhas de quadros. Depois passe ao Montador no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
 
 ## Limites
 

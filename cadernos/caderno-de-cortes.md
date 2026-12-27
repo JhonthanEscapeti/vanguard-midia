@@ -207,9 +207,7 @@ A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em 
 - **Com cenas em vídeo** (o padrão, aprovado pelo Jhonathan no corte 22 em 27/12/2026): a cena troca junto com a fala, a cada 3 a 6 segundos, de 8 a 14 por corte. Cada uma ilustra o que está sendo dito naquele segundo.
 - Só com fotos: a imagem muda quando o assunto muda, ou a cada 10 segundos mais ou menos, de 3 a 5 por corte.
 - A primeira imagem (a que aparece junto com o gancho) é diferente em cada versão.
-- As versões podem reaproveitar imagens, mas nunca na mesma sequência.
-- Corte com menos de 30 segundos pode ter uma imagem fixa.
-- As versões do mesmo corte usam as mesmas cenas em outra ordem ou com outra abertura: não é preciso buscar cena para cada versão.
+- O miolo é o mesmo nas 5 versões, então as cenas do miolo também podem ser. O que muda é a abertura: a frase e a cena.
 
 ---
 
@@ -223,11 +221,11 @@ A imagem de baixo é o que faz a pessoa parar. Ela precisa ser **reconhecida em 
 
 ## 12. Checagem de qualidade
 
-Antes de entregar cada versão, a máquina confere:
+Antes de entregar cada versão, o Revisor confere:
 
 - Brilho do rosto e nitidez (corrige se estiver escuro ou mole)
 - Volume (cerca de -11 LUFS, sem estourar)
-- Duração (de 30 segundos a 1 minuto)
+- Duração (de 30 segundos a 1 minuto; fora disso volta)
 - Legenda e headline dentro da tela, sem cobrir o rosto
 - Emendas sem cortar palavra no meio
 - Headline centralizada na transição
