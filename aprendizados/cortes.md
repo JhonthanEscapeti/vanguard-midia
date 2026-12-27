@@ -11,6 +11,7 @@ Formato: `- AAAA-MM-DD | vídeo e corte | o que aconteceu | o que fazer daqui pr
 - 2026-12-25 | Tribocast, Pinterest | faixa fora do meio | headline centralizada na transição
 - 2026-12-25 | Tribocast, Pinterest | as 5 versões abriam com a mesma imagem | primeira imagem diferente em cada versão
 - 2026-12-27 | Tribocast, bandido | foto genérica explica, mas não para o dedo | imagem de baixo é referência cultural: filme, personagem ou famoso
+- 2026-12-27 | Tribocast, lista de 29 | cortes encurtados até perto de 30 s ficaram confusos; o 22, com 51 s, funciona | história completa e clara vem antes do tempo
 
 ## O que performou
 

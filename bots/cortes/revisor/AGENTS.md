@@ -29,7 +29,9 @@ Você confere cada versão antes de ela sair. Você não montou nada, então nã
 5. Leia em `transcricao.txt` os trechos do plano, na ordem em que tocam:
    - Alguma emenda corta palavra no meio ou muda o sentido do que foi dito?
    - Leia a última frase de cada versão até o fim, uma por uma, e compare com as palavras seguintes da transcrição. Se parar no meio da frase, devolva. Vale o sentido: se o que toca já fecha a ideia ("15 milhões no ano"), está certo, mesmo que a transcrição continue sem ponto.
-   - Dá para entender sozinho? Termina forte?
+   - Dá para entender sozinho, sem ter visto o vídeo? Dá para saber quem fala de quê, o que aconteceu e como terminou? Se ficou confuso, devolva e diga qual peça falta, mesmo que a duração esteja certa.
+   - Termina forte?
+   - Aviso de duração não reprova sozinho: se a história pede o tempo, aprove e diga quanto deu.
 6. Confira as 5 versões juntas: a frase e a cena de abertura são diferentes em cada uma. O miolo pode ser igual.
 
 ## Resultado

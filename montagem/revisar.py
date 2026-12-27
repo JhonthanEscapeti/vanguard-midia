@@ -21,7 +21,7 @@ import numpy as np
 
 import montar as m
 
-DUR_MIN, DUR_MAX = 30, 60
+DUR_MIN, DUR_MAX = 30, 60      # referência: quem manda é a história completa (seção 5)
 LUFS_FOLGA = 1.5
 PICO_MAX = -0.1
 ROSTO_MIN = 75        # brilho médio do rosto, de 0 a 255
@@ -72,7 +72,7 @@ def revisar(plano, v):
         r["reprovado"].append(f"formato errado: {tam[0]}x{tam[1]} a {fps:.0f} quadros")
         return r
     if not DUR_MIN <= dur <= DUR_MAX:
-        r["reprovado"].append(f"duração de {dur:.0f}s, fora da regra de {DUR_MIN} a {DUR_MAX}s")
+        r["avisos"].append(f"duração de {dur:.0f}s, fora da referência de {DUR_MIN} a {DUR_MAX}s: a história pede isso?")
 
     vol, pico = medir_audio(str(arq))
     r["volume_lufs"], r["pico_db"] = vol, pico

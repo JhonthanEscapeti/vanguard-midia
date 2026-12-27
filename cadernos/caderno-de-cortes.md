@@ -78,7 +78,11 @@ Só entra corte com **nota 7 ou mais**.
 3. **Prova:** história ou exemplo que sustenta.
 4. **Fechamento:** reação do outro ou frase de efeito. O corte termina ali.
 
-**Duração:** de 30 segundos a 1 minuto, já com a aceleração. Sempre que der, o mais curto.
+**Duração:** quem manda é a história, não o relógio (Jhonathan, 27/12/2026). O corte precisa ficar claro para quem nunca viu o vídeo: quem está falando de quê, o que aconteceu e como terminou. De 30 segundos a 1 minuto, já com a aceleração, é só referência.
+
+- Nunca tire contexto, exemplo ou desfecho para o corte ficar menor. Se faltou uma peça, ponha de volta, mesmo que passe de 1 minuto.
+- Só saem repetição, enrolação e assunto que não é da história.
+- O exemplo bom é o corte 22 do Tribocast: 51 segundos, história inteira.
 
 **Emendas:** pode juntar trechos de momentos diferentes da conversa, desde que não mude o sentido do que foi dito.
 
@@ -225,7 +229,8 @@ Antes de entregar cada versão, o Revisor confere:
 
 - Brilho do rosto e nitidez (volta se estiver escuro ou mole)
 - Volume (cerca de -11 LUFS, sem estourar)
-- Duração (de 30 segundos a 1 minuto; fora disso volta)
+- Clareza: a história está completa e quem nunca viu o vídeo entende. Corte confuso volta, em qualquer duração
+- Duração (30 segundos a 1 minuto é referência; fora disso, avisa e explica)
 - Legenda e headline dentro da tela, sem cobrir o rosto
 - Emendas sem cortar palavra no meio
 - Headline centralizada na transição
