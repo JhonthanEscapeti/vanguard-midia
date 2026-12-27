@@ -7,6 +7,7 @@ Rode sempre com o Python da instalação: `~/OpenBot/Shared/vanguard-midia/.venv
 | `transcrever.py LINK PASTA_DO_VIDEO` | Transcrição pela Apify (US$ 0,36 por hora). Com `--exata` (US$ 0,90 por hora), mede o tempo de cada palavra e diz quem falou. Compara os tempos com o som do vídeo e desconta o atraso fixo, se houver. `--alinhar PASTA` faz só essa correção, sem gastar. `--juntar BARATA.json PASTA` usa o texto da barata, que escreve melhor, com os tempos da exata |
 | `buscar_imagens.py BUSCAS.json PASTA_DE_OPCOES [--teto 1.00]` | Traz opções do Google, Instagram e TikTok, pela Apify, numeradas para o Jhonathan escolher |
 | `buscar_cenas.py --procurar TEXTO`, `--folha LINK PASTA`, `--baixar LINK --trecho 1:02-1:10 ARQUIVO.mp4` | Acha cenas no YouTube, mostra os quadros com o tempo e baixa só os segundos escolhidos, sem som. De graça. Com `--tiktok` e `--recortar`, faz o mesmo no TikTok, por centavos |
+| `catalogo.py --procurar "assalto arma"`, `--guardar FICHAS.json`, `--faltam`, `--nota aprovada ARQUIVO` | Acha uma cena que já está no banco antes de buscar outra. Anota sozinho em quais cortes cada uma entrou e gera o `catalogo.md` |
 | `guardar_imagens.py --opcoes PASTA_DE_OPCOES --drive PASTA_DO_DRIVE` | Guarda todas as opções no banco e copia o banco para o Drive |
 | `montar.py PLANO [--previa] [--versoes 1,3] [--paralelo 2]` | Monta as versões em `versoes/` |
 | `revisar.py PLANO` | Mede volume, brilho, duração e formato, e gera a folha de quadros |

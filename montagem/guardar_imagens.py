@@ -23,6 +23,7 @@ BANCO = Path("~/OpenBot/Shared/Cortes/imagens").expanduser()
 CAMPOS = ["arquivo", "origem", "link", "licença", "data"]
 FOTOS = {".jpg", ".jpeg", ".png", ".webp"}
 CENAS = {".mp4", ".mov", ".webm", ".mkv"}
+FICHAS = ("origem.csv", "catalogo.csv", "catalogo.md")     # mudam sempre: são copiadas toda vez
 
 
 def fotos(pasta, tipos=FOTOS):
@@ -69,9 +70,9 @@ def copiar(banco, drive):
     if not drive.parent.is_dir():
         sys.exit(f"ERRO: a pasta do Drive não existe: {drive.parent}")
     copiadas, diferentes = 0, []
-    for a in [*fotos(banco, FOTOS | CENAS), *([banco / "origem.csv"] if (banco / "origem.csv").exists() else [])]:
+    for a in [*fotos(banco, FOTOS | CENAS), *(banco / n for n in FICHAS if (banco / n).exists())]:
         b = drive / a.relative_to(banco)
-        if b.exists() and b.stat().st_size == a.stat().st_size and a.name != "origem.csv":
+        if b.exists() and b.stat().st_size == a.stat().st_size and a.name not in FICHAS:
             continue
         b.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(a, b)

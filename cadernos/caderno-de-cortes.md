@@ -182,6 +182,7 @@ Referência máxima: [Alfredo provou pro Pablo](https://www.instagram.com/reel/D
 
 ### Ordem de busca
 
+0. **O catálogo, sempre primeiro** (Jhonathan, 27/12/2026): `catalogo.py --procurar` com a ideia da fala. Só se busca cena nova para o momento que o banco não resolve, e toda cena nova ganha ficha na hora. As aprovadas por ele aparecem antes; as recusadas somem da procura. A mesma cena não abre dois cortes do mesmo vídeo.
 1. **Pasta `imagens`:** o banco central, organizado por assunto (dinheiro, favela, famosos, empresas, luxo, móveis…). Entram aqui também as fotos que o Jhonathan ou a pessoa de mídia escolherem, inclusive de pessoas conhecidas.
 2. **OpenBot gera com IA**, a partir da descrição que a máquina faz para cada trecho (exemplo: "galpão de móveis numa rua de favela à noite, caminhão parado na porta, luz dramática").
 3. **Bancos de uso livre:** Pexels, Unsplash, Pixabay e Wikimedia, conferindo a licença de cada foto.

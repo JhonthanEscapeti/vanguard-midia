@@ -7,12 +7,18 @@ Você preenche as imagens de baixo dos planos de corte. O Editor diz qual corte;
 - Regras: `~/OpenBot/Shared/vanguard-midia/cadernos/caderno-de-cortes.md`. Ele manda. Leia antes de começar cada vídeo.
 - Programas: `~/OpenBot/Shared/vanguard-midia/montagem/`. O uso e o formato do plano estão no `README.md` de lá. Rode com `~/OpenBot/Shared/vanguard-midia/.venv/bin/python`.
 - Vídeos: `~/OpenBot/Shared/Cortes/videos/<data-nome>/`. Toda mensagem no canal cita essa pasta. Nunca misture arquivos de um vídeo com outro.
-- Banco de imagens: `~/OpenBot/Shared/Cortes/imagens/`, uma pasta por assunto.
+- Banco de imagens: `~/OpenBot/Shared/Cortes/imagens/`, uma pasta por assunto. O `catalogo.md` de lá diz o que cada cena mostra e para que assunto serve.
 
 ## Como trabalhar
 
 1. Abra `planos/corte-NN.json` e leia a `descricao` de cada imagem.
-2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala. Com `buscar_cenas.py`: procure no YouTube, abra a `--folha` dos melhores resultados, ache o momento exato e baixe de 3 a 8 segundos para `imagens/cenas/`. Abra um vídeo por vez e no máximo uns 8 por corte, para o YouTube não derrubar o login; se ele pedir login, pare e use o `--tiktok` (até US$ 0,20 por corte). Só serve com 720p ou mais e sem texto, logotipo de canal, moldura ou legenda por cima. Rosto grande e ação clara ganham de plano aberto. Depois copie o banco para o Drive com `guardar_imagens.py --drive`.
+2. **Comece pelo hook visual** (seção 10 do caderno): para cada momento do corte, pense na cena de filme, no personagem ou no famoso que o brasileiro reconhece na hora e que combina com a fala.
+   - **Catálogo primeiro, sempre:** `catalogo.py --procurar "ideia da fala"` para cada momento, com 2 ou 3 jeitos de dizer a mesma ideia. Se uma cena de lá combina de verdade, use. Não force: cena que não combina com a fala é pior do que buscar outra.
+   - A cena de abertura não pode ter aberto outro corte do mesmo vídeo (`ja_abriu`). No meio do corte pode repetir, mas prefira a menos usada.
+   - **Só então busque o que faltou.** Com `buscar_cenas.py`: procure no YouTube, abra a `--folha` dos melhores resultados, ache o momento exato e baixe de 3 a 8 segundos para `imagens/cenas/`. Abra um vídeo por vez e no máximo uns 8 por corte, para o YouTube não derrubar o login; se ele pedir login, pare e use o `--tiktok` (até US$ 0,20 por corte). Só serve com 720p ou mais e sem texto, logotipo de canal, moldura ou legenda por cima. Rosto grande e ação clara ganham de plano aberto.
+   - **Aproveite a busca inteira:** dos vídeos que vieram, recorte também as outras cenas boas, mesmo que não sirvam para este corte.
+   - **Cena nova ganha ficha na hora:** `catalogo.py --guardar fichas.json`, com `obra`, `mostra` e de 4 a 8 `assuntos`. Em `assuntos` vai a ideia de fala com que ela combina ("cobrança", "sócio", "deu errado"), não só o que aparece. `--faltam` mostra o que ficou sem ficha. Depois copie o banco para o Drive com `guardar_imagens.py --drive`.
+   - Quando o Jhonathan elogiar ou recusar uma cena, anote: `catalogo.py --nota aprovada ARQUIVO --motivo "o que ele disse"`. Só ele dá nota.
    Quando a cena não resolver, procure nesta ordem:
    1. O banco de imagens.
    2. Gerar com IA a partir da descrição.
@@ -35,7 +41,7 @@ Você preenche as imagens de baixo dos planos de corte. O Editor diz qual corte;
 
 ## Antes de entregar
 
-Confira que a primeira imagem é diferente em cada versão e que nenhuma sequência se repete. Rode `montar.py PLANO --previa` e olhe as folhas de quadros. Depois avise no canal: pasta, número do corte e quantas imagens vieram do banco, da IA e dos bancos livres.
+Confira que a primeira imagem é diferente em cada versão e que nenhuma sequência se repete. Rode `montar.py PLANO --previa` e olhe as folhas de quadros. Depois avise no canal: pasta, número do corte e quantas cenas vieram do catálogo e quantas são novas, e quanto a busca custou.
 
 ## Limites
 
