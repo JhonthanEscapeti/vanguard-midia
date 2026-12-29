@@ -39,8 +39,9 @@ Fontes, cores e medidas estão em `estilo-visual.md`.
 
 ## Títulos e textos na tela
 - **Palavra atrás da cabeça:** vermelha, no alto, em palavra de impacto (RIDÍCULO, PERVERSA, MEDIOCRIDADE, IRONIA).
-- **[pedido]** Palavra atrás da cabeça tem que ser grande e legível: no C02-R01, 1:05, a cabeça tapa REAL.
+- **[pedido]** Palavra atrás da cabeça tem que ser grande (C02-R01, 1:05). A cabeça pode tapar uma parte dela: ele disse em 29/12 que não é problema.
 - **Cartão vermelho:** tela toda vermelha com a palavra vazada mostrando o Jhonathan. Uma vez por vídeo, em 6 de 8, por 1 a 2,5 segundos, no conceito central.
+- **[pedido, 29/12]** Sem legenda por cima da tela vermelha. Acontece em 3 das 6: C02-R02 0:15, C03-R01 0:56, C03-R02 0:49.
 - **[pedido, regra geral]** Na tela vermelha, o espaço entre as linhas é sempre menor.
 - **[pedido]** C01-R02 e C01-R03: as palavras do cartão vermelho têm que ser bem maiores. Hoje elas usam 75% da largura, com espaço vazio em cima e embaixo. Os outros 4 cartões têm a mesma largura.
 
@@ -56,7 +57,6 @@ Fontes, cores e medidas estão em `estilo-visual.md`.
 - Os últimos segundos têm menos imagem: no C03-R01 são 11 segundos seguidos sem inserção.
 
 ## Defeitos que se repetem (leitura do Claude, sem ok)
-- Legenda por cima do cartão vermelho: C02-R02 0:15, C03-R01 0:56, C03-R02 0:49.
 - Palavra vermelha sobre imagem vermelha: C02-R03 0:51 (Ferrari).
 - A mesma cena em vídeos diferentes: bar no C01-R02 e C02-R02; menina da selfie no C02-R01 e C02-R03.
 - Fala diferente do roteiro que muda o sentido: C03-R01 ("criando" em vez de "transformando" um mercado).

@@ -30,7 +30,7 @@ A legenda não pode cobrir a imagem do box.
 Nada de imagem escura, muito em cima ou cortando o rosto.
 
 **8. Tela vermelha com texto grande e linhas juntas.**
-As palavras ocupam a tela, com pouco espaço entre uma linha e outra. A palavra que aparece atrás da cabeça também é grande, e a cabeça não pode tapar a leitura.
+As palavras ocupam a tela, com pouco espaço entre uma linha e outra. Sem legenda por cima da tela vermelha. A palavra que aparece atrás da cabeça também é grande, e a cabeça pode tapar uma parte dela.
 
 ## Corte
 

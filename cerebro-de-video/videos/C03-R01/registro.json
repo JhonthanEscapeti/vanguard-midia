@@ -194,6 +194,20 @@
    ],
    "referencias": [],
    "resolvido": ""
+  },
+  {
+   "id": "C03-R01-13",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:56 a 0:57",
+   "fala": "\"as regras do mercado\"",
+   "estava": "Tela vermelha com a legenda \"as\" em cima (56:06 a 57:09)",
+   "quer": "Tirar a legenda enquanto a tela vermelha estiver aparecendo",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
   }
  ],
  "aprovados": [

@@ -195,6 +195,20 @@
    ],
    "referencias": [],
    "resolvido": ""
+  },
+  {
+   "id": "C02-R02-13",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:14 a 0:15",
+   "fala": "Ministério Público",
+   "estava": "Tela vermelha com a legenda \"do\" em cima (14:25 a 15:21)",
+   "quer": "Tirar a legenda enquanto a tela vermelha estiver aparecendo",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
   }
  ],
  "aprovados": [

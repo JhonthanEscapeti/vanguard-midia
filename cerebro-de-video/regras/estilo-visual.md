@@ -51,7 +51,7 @@ O resto é a folha branca da transição. A janela inclui a câmera de lado.
 ## O que conferir em cada V1
 
 1. **[pedido]** A legenda não cobre a imagem da janela. Com a janela de hoje, teria que ficar abaixo de 67%.
-2. **[pedido]** Dá para ler a palavra atrás da cabeça. Errado: VIDA REAL no C02-R01, 1:06. Bom: DIFÍCIL no C03-R02, 0:28.
+2. **[pedido]** A palavra atrás da cabeça é grande. A cabeça pode tapar uma parte dela, isso não é erro.
 3. **[pedido]** Linhas juntas e palavras maiores na tela vermelha.
 4. **[pedido]** Imagem da janela clara. As que têm mais cena escura são o C01-R03 (32% do tempo de janela) e o C02-R01 (29%). O corte de "escura" foi escolhido pelo Claude.
-5. Sem legenda em cima da tela vermelha (leitura do Claude, sem ok).
+5. **[pedido]** Sem legenda em cima da tela vermelha.

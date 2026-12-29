@@ -214,6 +214,20 @@
     "Lelê Burnier"
    ],
    "resolvido": ""
+  },
+  {
+   "id": "C03-R02-14",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:49 a 0:50",
+   "fala": "\"ele perde seu poder de distinção\"",
+   "estava": "Tela vermelha com a legenda \"ele perde seu\" em cima (49:14 a 50:22)",
+   "quer": "Tirar a legenda enquanto a tela vermelha estiver aparecendo",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
   }
  ],
  "aprovados": [
