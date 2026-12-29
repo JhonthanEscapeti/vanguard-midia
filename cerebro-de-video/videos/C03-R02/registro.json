@@ -1,0 +1,228 @@
+{
+ "codigo": "C03-R02",
+ "titulo": "Ricos parecendo pobres",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C03-R02-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:01 a 0:02",
+   "fala": "\"os ricos estão pagando caro\"",
+   "estava": "Mulher que \"não parece uma pessoa rica\"",
+   "quer": "Kylie Jenner, Kendall ou outra Kardashian, logo de cara",
+   "regras": [
+    1,
+    4
+   ],
+   "referencias": [
+    "Kardashians"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:23 a 0:24",
+   "fala": "\"proliferação dos artigos de luxo\"",
+   "estava": "Modelo na passarela",
+   "quer": "Malu Borges mostrando uma bolsa",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Malu Borges"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:25",
+   "fala": "\"e das falsificações\"",
+   "estava": "Apreensão na alfândega francesa",
+   "quer": "Lelê Burnier mostrando outra bolsa (ver ponto a conferir)",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Lelê Burnier"
+   ],
+   "resolvido": "",
+   "nota": "Em aberto: a fala é 'falsificações' e a bolsa dela pareceria falsa. No documento do editor a Lelê foi para 0:24 e a alfândega ficou. Falta o ok do Jhonathan."
+  },
+  {
+   "id": "C03-R02-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:28 a 0:29",
+   "fala": "\"distinguir quem é rico\"",
+   "estava": "Mulher elegante de filme; \"não parece que é uma pessoa rica\"",
+   "quer": "Sílvia Braz mostrando roupa",
+   "regras": [
+    1,
+    4
+   ],
+   "referencias": [
+    "Sílvia Braz"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:29 a 0:31",
+   "fala": "\"de quem quer parecer rico\"",
+   "estava": "Casal fazendo selfie na praia",
+   "quer": "Um MC de Lacoste",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "MC de Lacoste"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:36 a 0:37",
+   "fala": "\"as grandes marcas\"",
+   "estava": "Lady Gaga, parece Casa Gucci",
+   "quer": "Donatella Versace",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Donatella Versace"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:40 a 0:41",
+   "fala": "\"vender exclusividade [e] com aquilo\"",
+   "estava": "A palavra \"e\" repetida duas vezes",
+   "quer": "Tirar a repetição; é erro de edição",
+   "regras": [
+    12
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:42 a 0:43",
+   "fala": "\"totalmente banal\"",
+   "estava": "Bolsa que parece saco de papel",
+   "quer": "Um Crocs",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Crocs"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-09",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:47 a 0:48",
+   "fala": "\"consumir um símbolo de status\"",
+   "estava": "Apresentadora de telejornal com uma bolsa",
+   "quer": "Lelê Burnier ou Malu Borges com bolsa; servem os vídeos delas se arrumando",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Lelê Burnier",
+    "Malu Borges"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-10",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:49 a 0:50",
+   "fala": "\"PODER DE DISTINÇÃO\" no cartão vermelho",
+   "estava": "Linhas afastadas",
+   "quer": "Juntar mais as linhas",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-11",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:08 a 1:09",
+   "fala": "\"a próxima geração de marcas\"",
+   "estava": "Só ele falando",
+   "quer": "Alfredo Soares (primeiro disse Guilherme Benchimol e trocou)",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Alfredo Soares"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-12",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:10",
+   "fala": "\"fala comigo\"",
+   "estava": "\"Parece que ela foi cortada\"",
+   "quer": "Deixar a fala inteira",
+   "regras": [
+    12
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R02-13",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "Vídeo todo",
+   "fala": "Moda e luxo",
+   "estava": "Poucas imagens das influenciadoras",
+   "quer": "Mais Malu Borges e Lelê Burnier",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Malu Borges",
+    "Lelê Burnier"
+   ],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "1:05",
+   "fala": "se você é founder também",
+   "imagem": "O corte em que ele vira de lado",
+   "referencias": []
+  }
+ ]
+}

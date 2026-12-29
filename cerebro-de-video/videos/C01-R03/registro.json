@@ -1,0 +1,156 @@
+{
+ "codigo": "C01-R03",
+ "titulo": "Pesquisar coisas inúteis",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C01-R03-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:06",
+   "fala": "Da Vinci",
+   "estava": "Ator de série, com o nome em cursiva em cima do peito",
+   "quer": "A imagem clássica do Da Vinci, que as pessoas reconhecem, e o nome um pouco mais para baixo",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Leonardo da Vinci"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:10",
+   "fala": "\"interesses que eram completamente desconexos\"",
+   "estava": "Silhueta num vão claro; \"essa imagem não quer dizer nada\"",
+   "quer": "O Homem Vitruviano, do Da Vinci",
+   "regras": [
+    4,
+    2
+   ],
+   "referencias": [
+    "Homem Vitruviano"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:19 a 0:20",
+   "fala": "\"Worldly Wisdom\"",
+   "estava": "Cartão vermelho, palavras com 75% da largura",
+   "quer": "Texto maior",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:35",
+   "fala": "\"a queda\" (do Império Romano)",
+   "estava": "Imperador sorrindo e acenando, filme antigo",
+   "quer": "Joaquin Phoenix como imperador em Gladiador, \"com muito cara de mal e muita ação\"",
+   "regras": [
+    2,
+    4
+   ],
+   "referencias": [
+    "Gladiador"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:36",
+   "fala": "\"do Império Romano\"",
+   "estava": "Arena cheia, filme antigo",
+   "quer": "Também pode ser de Gladiador",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Gladiador"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:41 a 0:43",
+   "fala": "\"E é justamente por isso [...] a mediocridade\"",
+   "estava": "Câmera da frente, com ele virado para a câmera lateral; MEDIOCRIDADE atrás da cabeça",
+   "quer": "Usar a imagem da câmera lateral (não precisa ser no quadradinho, pode ser com MEDIOCRIDADE escrito) ou trocar a imagem",
+   "regras": [
+    10
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:49 a 0:51",
+   "fala": "\"repertório extraordinário\"",
+   "estava": "Mulher com medo numa biblioteca (ele acha ser a Emma Watson em A Bela e a Fera)",
+   "quer": "Alguém numa livraria muito famosa, ou Elon Musk soltando um foguete",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Elon Musk"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R03-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "Vídeo todo",
+   "fala": "Imagens dentro da janela",
+   "estava": "\"Muito escuras\", com o resto da tela já escuro",
+   "quer": "Imagens mais claras. Vale para todo editor",
+   "regras": [
+    7
+   ],
+   "referencias": [],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "0:07",
+   "fala": "Benjamin Franklin",
+   "imagem": "Michael Douglas como Franklin",
+   "referencias": [
+    "Michael Douglas"
+   ]
+  },
+  {
+   "rodada": "V1",
+   "tempo": "0:08",
+   "fala": "Steve Jobs",
+   "imagem": "Jobs no palco, imagem real",
+   "referencias": [
+    "Steve Jobs"
+   ]
+  }
+ ]
+}

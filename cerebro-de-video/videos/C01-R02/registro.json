@@ -1,0 +1,169 @@
+{
+ "codigo": "C01-R02",
+ "titulo": "Perguntas inconvenientes",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C01-R02-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:05 e 0:29 a 0:32",
+   "fala": "Sócrates",
+   "estava": "Cena de filme, que ele achou muito boa",
+   "quer": "A pintura Escola de Atenas, por ser mais famosa",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Escola de Atenas"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:06 e 0:34 a 0:36",
+   "fala": "Galileu",
+   "estava": "Ator em filme antigo",
+   "quer": "A foto (retrato) do Galileu, mais famosa que o vídeo",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Galileu"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:12 a 0:14",
+   "fala": "\"VERDADES INCONTESTÁVEIS\" no cartão vermelho",
+   "estava": "Palavras com 75% da largura e 38% da altura",
+   "quer": "Palavras bem maiores, ocupando a tela",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:22 a 0:25",
+   "fala": "\"negar até aquilo que nossos próprios olhos veem\"",
+   "estava": "Imagens do experimento de Asch",
+   "quer": "Imagem do Lula \"e de uma pessoa e do Fidel Castro\" (confirmar se é só o Fidel ou se tem mais alguém)",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Lula",
+    "Fidel Castro"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:32 a 0:34",
+   "fala": "\"condenado à morte\"",
+   "estava": "Multidão no tribunal",
+   "quer": "Uma imagem de morte: a pintura A Morte de Sócrates, de Jacques-Louis David",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "A Morte de Sócrates"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:37 a 0:38",
+   "fala": "\"e foi preso\"",
+   "estava": "Homem de manto vermelho de costas",
+   "quer": "Galileu preso ou uma pessoa presa",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Galileu"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:46 a 0:48",
+   "fala": "\"indústria do entretenimento\"",
+   "estava": "Apresentadora que o público não conhece",
+   "quer": "Virgínia ou Anitta dançando funk",
+   "regras": [
+    1,
+    3
+   ],
+   "referencias": [
+    "Virgínia",
+    "Anitta"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C01-R02-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:52 a 0:54",
+   "fala": "\"superficialidade\"",
+   "estava": "Homem de terno no telejornal",
+   "quer": "Alguém famoso: Virgínia ou Anitta de novo",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Virgínia",
+    "Anitta"
+   ],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "0:55",
+   "fala": "a curiosidade, inconveniente",
+   "imagem": "Jennifer Lawrence no telejornal",
+   "referencias": [
+    "Jennifer Lawrence"
+   ]
+  },
+  {
+   "rodada": "V1",
+   "tempo": "0:59 e 1:05",
+   "fala": "outros ousam questioná-las; hábito de questionar",
+   "imagem": "Cena do bar",
+   "referencias": [
+    "Gênio Indomável"
+   ]
+  },
+  {
+   "rodada": "V1",
+   "tempo": "1:07",
+   "fala": "Bem-vindo ao clube",
+   "imagem": "Ele falando, sem mudança",
+   "referencias": []
+  }
+ ]
+}

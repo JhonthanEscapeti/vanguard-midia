@@ -1,0 +1,208 @@
+{
+ "codigo": "C03-R01",
+ "titulo": "Geração transando menos",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C03-R01-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:02 a 0:03",
+   "fala": "\"geração que ficou conservadora\"",
+   "estava": "Só ele, com CONSERVADORA atrás da cabeça",
+   "quer": "Jovens bolsonaristas com a camisa do Bolsonaro",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Bolsonaro"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:06 a 0:07",
+   "fala": "\"Enquanto seus pais\" (logo depois de \"transando menos\")",
+   "estava": "Os pais do Jim em American Pie, que pouca gente reconhece",
+   "quer": "A imagem clássica do Jim pego com a torta de maçã",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "American Pie"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:07 a 0:08",
+   "fala": "\"assistiam American Pie\"",
+   "estava": "Personagem pouco conhecido do filme",
+   "quer": "O Stifler",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "American Pie"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:09 a 0:11",
+   "fala": "\"morriam de vergonha de serem virgens\"",
+   "estava": "Outras cenas de O Virgem de 40 Anos",
+   "quer": "A cena dele sendo depilado, do mesmo filme",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "O Virgem de 40 Anos"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:13 a 0:14",
+   "fala": "\"fazendo do celibato um estilo de vida\"",
+   "estava": "Rosto de uma desconhecida, muito cortado",
+   "quer": "Jovens num culto de igreja moderna, com Lagoinha ou Bola de Neve aparecendo no fundo",
+   "regras": [
+    4,
+    7
+   ],
+   "referencias": [
+    "Lagoinha",
+    "Bola de Neve"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:15 a 0:17",
+   "fala": "\"pesquisa da Universidade de Londres\"",
+   "estava": "Prédio da universidade, \"horrível\"",
+   "quer": "A pesquisa ou a matéria",
+   "regras": [
+    5
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:20 a 0:21",
+   "fala": "\"transando menos do que a metade\"",
+   "estava": "O ator de 500 Dias com Ela sozinho, em close",
+   "quer": "Ele com a Zooey Deschanel no elevador, do mesmo filme",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "500 Dias com Ela"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:24 a 0:26",
+   "fala": "\"visto como fracasso amoroso\"",
+   "estava": "Cena de O Virgem de 40 Anos",
+   "quer": "O McLovin sorrindo, imagem clássica de Superbad",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Superbad"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-09",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:38 a 0:39",
+   "fala": "\"o próprio Tinder\"",
+   "estava": "Duas mulheres num barco",
+   "quer": "Imagem do Tinder",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Tinder"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-10",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:42",
+   "fala": "\"festas\"",
+   "estava": "Duas pessoas conversando, \"muito ruim\"",
+   "quer": "Alguém famoso na balada",
+   "regras": [
+    1
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-11",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:47 a 0:48",
+   "fala": "\"uma geração inteira a se pegar\"",
+   "estava": "Duas mulheres no sofá",
+   "quer": "Cena de pegação de verdade, um famoso se beijando",
+   "regras": [
+    3,
+    1
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C03-R01-12",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "Vídeo todo",
+   "fala": "Imagens de apoio",
+   "estava": "\"Muito em cima\", tudo cortado",
+   "quer": "Abrir o enquadramento. Vale como regra",
+   "regras": [
+    7
+   ],
+   "referencias": [],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "0:43",
+   "fala": "clubes de corrida",
+   "imagem": "Grupo correndo na rua",
+   "referencias": []
+  }
+ ]
+}

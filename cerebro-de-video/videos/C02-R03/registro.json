@@ -1,0 +1,215 @@
+{
+ "codigo": "C02-R03",
+ "titulo": "Inversão das referências",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C02-R03-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:02 a 0:04",
+   "fala": "\"o nome dos três filhos da Virgínia\"",
+   "estava": "Zé Felipe e ela, muito cortada",
+   "quer": "Ela com os filhos, nem que seja uma foto",
+   "regras": [
+    7
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:06 a 0:07",
+   "fala": "\"três cientistas brasileiros\"",
+   "estava": "Mariangela Hungria no microscópio",
+   "quer": "Tatiana Sampaio, da UFRJ, que lidera a pesquisa da polilaminina para lesão na medula, com o nome dela na tela",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Tatiana Sampaio"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:12 a 0:14",
+   "fala": "\"quando anunciou a separação\"",
+   "estava": "Virgínia num depoimento",
+   "quer": "Virgínia dançando, imagem sensual",
+   "regras": [
+    3
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:15 a 0:17",
+   "fala": "\"2 milhões de curtidas no post\"",
+   "estava": "Só ele falando",
+   "quer": "O post dela, com destaque nos 2 milhões de curtidas",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:30 a 0:31",
+   "fala": "\"separação de um famoso\"",
+   "estava": "Só ele falando",
+   "quer": "Print da notícia da separação da Virgínia e do Zé Felipe num portal",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:35 a 0:36",
+   "fala": "\"Virgínia troca de marido\"",
+   "estava": "O mesmo depoimento, repetido",
+   "quer": "Virgínia, imagem sensual",
+   "regras": [
+    3
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:36 a 0:37",
+   "fala": "\"e vira manchete\"",
+   "estava": "O mesmo depoimento",
+   "quer": "A manchete da troca",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:40 a 0:41",
+   "fala": "\"vira notícia na Globo.com\"",
+   "estava": "Só ele falando",
+   "quer": "A notícia na Globo.com",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Luana Piovani"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-09",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:03 a 1:05",
+   "fala": "\"as pessoas que ocupam nossas telas\"",
+   "estava": "Menina fazendo selfie",
+   "quer": "Virgínia de novo, fazendo qualquer outra coisa",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-10",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:09 a 1:10",
+   "fala": "\"ver pessoas extraordinárias\"",
+   "estava": "Medalha",
+   "quer": "Rocky Balboa correndo ou lutando",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Rocky Balboa"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R03-11",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:18",
+   "fala": "\"capazes de influenciá-lo\"",
+   "estava": "Homem idoso na plateia, \"muito ruim\"",
+   "quer": "Outra imagem bonita da Marie Curie",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Marie Curie"
+   ],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "0:37",
+   "fala": "Luana Piovani",
+   "imagem": "Ela em entrevista",
+   "referencias": [
+    "Luana Piovani"
+   ]
+  },
+  {
+   "rodada": "V1",
+   "tempo": "0:46",
+   "fala": "criança de 12 anos",
+   "imagem": "Menina com o celular",
+   "referencias": []
+  },
+  {
+   "rodada": "V1",
+   "tempo": "1:14 e 1:16",
+   "fala": "transformar o mundo",
+   "imagem": "Cenas da Marie Curie",
+   "referencias": [
+    "Marie Curie"
+   ]
+  }
+ ]
+}

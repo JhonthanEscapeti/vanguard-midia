@@ -1,0 +1,211 @@
+{
+ "codigo": "C02-R02",
+ "titulo": "Infância como mercadoria",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C02-R02-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:07",
+   "fala": "\"gente chamando isso de amor\"",
+   "estava": "Só ele falando",
+   "quer": "Mãe abraçando uma criança, de algum filme famoso",
+   "regras": [
+    2
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:15",
+   "fala": "\"Ministério Público\"",
+   "estava": "Cartão vermelho",
+   "quer": "A matéria do Ministério Público no lugar do fundo vermelho",
+   "regras": [
+    5
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:19 a 0:21",
+   "fala": "\"a indústria do entretenimento\"",
+   "estava": "Sala de controle, \"ficou muito legal\"",
+   "quer": "Cena do Black Mirror em que a personagem faz tudo por likes: episódio Queda Livre (Nosedive), 3ª temporada, episódio 1",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Black Mirror"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:24 a 0:28",
+   "fala": "\"A gravidez vira anúncio, o parto vira episódio, o primeiro choro\"",
+   "estava": "Barriga, ultrassom e bebê",
+   "quer": "Vídeos de chá revelação do TikTok (estouro, moto soltando fumaça colorida); no choro, filho de famoso",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Chá revelação"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:37 a 0:38",
+   "fala": "\"ficar famoso, ganhar dinheiro\"",
+   "estava": "Homem falando na TV; \"não tem nada a ver\"",
+   "quer": "Jeffrey Epstein, pela história da ilha",
+   "regras": [
+    4
+   ],
+   "referencias": [
+    "Jeffrey Epstein"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:44 a 0:46",
+   "fala": "\"Essa é a narrativa que a internet vende\"",
+   "estava": "O mesmo homem da TV",
+   "quer": "Meme do Shia LaBeouf batendo palma de cara fechada; estender com a Virgínia com as filhas",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Shia LaBeouf",
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:47",
+   "fala": "\"Exponha hoje\"",
+   "estava": "Só ele falando",
+   "quer": "A manchete sobre a Virgínia e o filho internado, sem a foto dele",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:48 a 0:49",
+   "fala": "\"garanta o futuro dele amanhã\"",
+   "estava": "Só ele falando",
+   "quer": "Thiago Nigro com a Maíra Cardi e a manchete, sem a imagem do feto",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Thiago Nigro",
+    "Maíra Cardi"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-09",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:50 a 0:51",
+   "fala": "\"Olha quem está ganhando dinheiro agora: os pais\"",
+   "estava": "Homem de chapéu, parece Matilda",
+   "quer": "Virgínia fazendo publicidade (escolha do Claude no lugar da Luana Piovani; ele aprovou tirar a Luana)",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Virgínia"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-10",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:57 a 0:58",
+   "fala": "\"a câmera para de registrar os momentos\"",
+   "estava": "Diretor de O Show de Truman",
+   "quer": "Imagem icônica do Jim Carrey descobrindo a câmera",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "O Show de Truman"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-11",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:01 a 1:02",
+   "fala": "\"começam a ser produzidos para a câmera\"",
+   "estava": "Sala de controle repetida",
+   "quer": "Malu Borges grávida, com a barriga grande de fora; tem que aparecer o rosto e a barriga",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Malu Borges"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R02-12",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "Vídeo todo",
+   "fala": "Janela",
+   "estava": "Quadrado no alto",
+   "quer": "Pode aumentar a janela para caber mais imagem e descer um pouco a legenda",
+   "regras": [
+    6
+   ],
+   "referencias": [],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "0:19",
+   "fala": "a indústria do entretenimento",
+   "imagem": "Sala de controle (mesmo assim ele preferiu Black Mirror)",
+   "referencias": [
+    "O Show de Truman"
+   ]
+  }
+ ]
+}
