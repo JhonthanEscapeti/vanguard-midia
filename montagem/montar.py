@@ -295,6 +295,24 @@ def limpar_palavra(p):
     return p.upper()
 
 
+def por_em_ordem(ws, folga=0.1):
+    """Às vezes a transcrição marca uma palavra depois da seguinte, e ela sumia da legenda.
+
+    A palavra adiantada volta para logo antes da próxima; as anteriores só mudam se
+    ficarem coladas nela.
+    """
+    ws, limite = list(ws), None
+    for k in range(len(ws) - 2, -1, -1):
+        i, f, t = ws[k]
+        prox = ws[k + 1][0]
+        if i >= prox or (limite is not None and i > prox - folga):
+            i = limite = prox - folga
+            ws[k] = (i, prox, t)
+        else:
+            limite = None
+    return ws
+
+
 def legendas(palavras, trechos, vel, pedidos=None):
     """[(ini, fim, texto)] no tempo do corte pronto.
 
@@ -304,7 +322,7 @@ def legendas(palavras, trechos, vel, pedidos=None):
     saida, base = [], 0.0
     for (a, b), (pa, pb) in zip(trechos, pedidos or trechos):
         ws = [(i, f, limpar_palavra(p)) for i, f, p in palavras if pa <= (i + f) / 2 < pb and i < b and f > a]
-        ws = [w for w in ws if w[2]]
+        ws = por_em_ordem([w for w in ws if w[2]])
         juntas = []
         for w in ws:                                # "R$" gruda no número
             if juntas and juntas[-1][2] == "R$":
