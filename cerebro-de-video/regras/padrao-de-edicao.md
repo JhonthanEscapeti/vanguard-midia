@@ -4,6 +4,8 @@ Vídeos estudados: 8 (C01-R02, C01-R03, C02-R01, C02-R02, C02-R03, C03-R01, C03-
 
 **Como ler:** isto descreve o que o editor faz hoje. Só o que está marcado **[pedido]** ou **[aprovado]** veio do Jhonathan. Não ouvi música nem efeitos: a parte de som só tem volume medido.
 
+Fontes, cores e medidas estão em `estilo-visual.md`.
+
 ## Abertura (primeiros 3 segundos)
 - Começa no Jhonathan falando, sem vinheta e sem inserção no primeiro segundo (8 de 8).
 - Uma palavra gigante vermelha aparece atrás da cabeça dele na frase de abertura: INTELIGENTES, CRIATIVAS, VICIADO, NORMAL, CONSERVADORA, POBRES, CACHORROS (8 de 8; NORMAL em dois).

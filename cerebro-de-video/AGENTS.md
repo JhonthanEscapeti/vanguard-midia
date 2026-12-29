@@ -31,6 +31,10 @@ Em `videos/CODIGO/registro.json`:
 
 Preencha `avaliado_em` com a data em que ele avaliou. Aprovação também se registra, em `aprovados`: vale tanto quanto pedido. Em `resultado`, os números do post, com o prazo no nome (`views_7d`, `salvos_30d`).
 
+## Projeto do Premiere
+
+O `.prproj` fica no Drive, junto do vídeo, nunca aqui. Dele se copia para a ficha só o texto que interessa: fontes, trilhas, efeitos e tempos. Caminhos de pasta e nomes internos ficam de fora.
+
 ## O que separa opinião de fato
 
 - **Pediu** e **aprovou** vêm só do Jhonathan. O que o editor fez é "visto", não preferência.
