@@ -1,0 +1,213 @@
+{
+ "codigo": "C02-R01",
+ "titulo": "A vida entre vídeos",
+ "versao_atual": "V1",
+ "situacao": "V1 avaliada",
+ "avaliado_em": "2026-12-29",
+ "publicado_em": "",
+ "link": "",
+ "resultado": {},
+ "pedidos": [
+  {
+   "id": "C02-R01-01",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:03 a 0:05 e 0:12",
+   "fala": "\"ir pro banheiro sem levar celular\" e \"dentro do banheiro\"",
+   "estava": "Menina desconhecida no banheiro com o celular; \"é muito boa\"",
+   "quer": "Ver se existe alguém mais famoso com o celular no banheiro, para um gancho melhor",
+   "regras": [
+    1
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-02",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:05 a 0:08",
+   "fala": "\"Publicaram um estudo na França em 2025\"",
+   "estava": "Só ele falando",
+   "quer": "Capa de jornal com o estudo",
+   "regras": [
+    5
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-03",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:16 a 0:17",
+   "fala": "\"A gente deita no sofá\"",
+   "estava": "Casal numa sala, filme antigo com atores que ele não reconhece",
+   "quer": "Pessoa deitando no sofá num filme mais novo",
+   "regras": [
+    2
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-04",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:18 a 0:19",
+   "fala": "\"coloca o filme na Netflix\"",
+   "estava": "Apresentador em cenário tropical",
+   "quer": "Imagem da Netflix",
+   "regras": [
+    5
+   ],
+   "referencias": [
+    "Netflix"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-05",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:20 a 0:22",
+   "fala": "\"a gente tá lá rolando\"",
+   "estava": "Perfil de uma pessoa aleatória no Instagram",
+   "quer": "Instagram do Cristiano Ronaldo, talvez; \"não pode ser uma pessoa aleatória\"",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Cristiano Ronaldo"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-06",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:36 a 0:37",
+   "fala": "\"transformando tudo e todos em entretenimento\"",
+   "estava": "O mesmo filme do 0:16; \"muito ruim\"",
+   "quer": "Gente famosa, bem apelativo; \"dançando funk, não tem problema\"",
+   "regras": [
+    1,
+    3
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-07",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:47 a 0:49",
+   "fala": "\"É um absurdo [...] na vida também\"",
+   "estava": "Ele na tela, com o olho lendo o texto",
+   "quer": "Cobrir com imagens; não pode aparecer ele lendo",
+   "regras": [
+    11
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-08",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:50 a 0:52",
+   "fala": "\"almoço de domingo\"",
+   "estava": "Jantar de um filme que \"ninguém conhece\"",
+   "quer": "Gente famosa à mesa: a família do Sheldon em Young Sheldon",
+   "regras": [
+    1,
+    2
+   ],
+   "referencias": [
+    "Young Sheldon"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-09",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:55 a 0:56",
+   "fala": "\"Quando sua namorada, no meio da janta\"",
+   "estava": "Casal à mesa (ele cita a Scarlett Johansson)",
+   "quer": "O botão do controle do filme Click e mais uma referência com o Adam Sandler",
+   "regras": [
+    2
+   ],
+   "referencias": [
+    "Click"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-10",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "0:58 a 0:59",
+   "fala": "\"não tem como avançar\"",
+   "estava": "Mão sobre o controle azul, com a cabeça do Adam Sandler cortada",
+   "quer": "Cena muito melhor do controle, com o Adam Sandler aparecendo de fato",
+   "regras": [
+    2,
+    7
+   ],
+   "referencias": [
+    "Click"
+   ],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-11",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:05",
+   "fala": "\"VIDA REAL\" atrás da cabeça",
+   "estava": "Pequeno, com a cabeça dele tapando REAL",
+   "quer": "Aumentar e deixar REAL legível",
+   "regras": [
+    8
+   ],
+   "referencias": [],
+   "resolvido": ""
+  },
+  {
+   "id": "C02-R01-12",
+   "rodada": "V1",
+   "data": "2026-12-29",
+   "tempo": "1:11 a 1:13",
+   "fala": "\"os momentos com quem a gente ama\"",
+   "estava": "Homem desconhecido à mesa",
+   "quer": "Ayrton Senna levantando o troféu chorando (decidido por ele). Referência provável, a conferir: pódio do GP do Brasil de 1991, em Interlagos",
+   "regras": [
+    1
+   ],
+   "referencias": [
+    "Ayrton Senna"
+   ],
+   "resolvido": ""
+  }
+ ],
+ "aprovados": [
+  {
+   "rodada": "V1",
+   "tempo": "0:53 a 0:54",
+   "fala": "botão de velocidade 2x",
+   "imagem": "Morty com o controle",
+   "referencias": [
+    "Click"
+   ]
+  },
+  {
+   "rodada": "V1",
+   "tempo": "0:03 e 0:12",
+   "fala": "ir pro banheiro sem levar celular",
+   "imagem": "Menina no banheiro com o celular; trocar só se achar alguém famoso",
+   "referencias": []
+  }
+ ]
+}

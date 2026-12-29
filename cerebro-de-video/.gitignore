@@ -1,0 +1,7 @@
+*.mp4
+*.mov
+*.jpg
+*.png
+.env
+.DS_Store
+__pycache__/
